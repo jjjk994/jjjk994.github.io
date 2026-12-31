@@ -10,7 +10,19 @@
   <rights>All rights reserved 2026, jjjk994</rights>
   <subtitle>一个爱折腾的学生，记录代码、学习和生活里的小事。</subtitle>
   <title>希忘的手记</title>
-  <updated>2026-12-31T06:40:45.971Z</updated>
+  <updated>2026-12-31T06:46:38.024Z</updated>
+  <entry>
+    <author>
+      <name>jjjk994</name>
+    </author>
+    <category term="生活随笔" scheme="https://jjjk994.github.io/categories/%E7%94%9F%E6%B4%BB%E9%9A%8F%E7%AC%94/"/>
+    <id>https://jjjk994.github.io/posts/note-20261231-144234/</id>
+    <link href="https://jjjk994.github.io/posts/note-20261231-144234/"/>
+    <published>2026-12-31T06:46:36.000Z</published>
+    <summary>2026年度总结</summary>
+    <title>《这一年，我绕了一点远路》</title>
+    <updated>2026-12-31T06:46:38.024Z</updated>
+  </entry>
   <entry>
     <author>
       <name>jjjk994</name>
@@ -24,6 +36,6 @@
     <published>2026-12-31T00:48:00.000Z</published>
     <summary>第一次同步读到十几篇公告，应该提醒几次？试着给校园通知做减法，把真正要紧的日期留下来。</summary>
     <title>校园通知，什么时候值得响一声？</title>
-    <updated>2026-12-31T06:40:45.971Z</updated>
+    <updated>2026-12-31T06:46:37.922Z</updated>
   </entry>
 </feed>
