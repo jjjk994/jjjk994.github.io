@@ -1,0 +1,6 @@
+<section class="inner growth"><%- partial('_partial/heading',{heading:{name:'成长时间轴',art:'clock',description:'沿着日期，翻一翻写过的文章和小站的变化。'}}) %>
+<% const events=site.posts.toArray().map(p=>({day:date(p.date,'YYYY.MM.DD'),hour:date(p.date,'HH:mm'),name:p.title,href:url_for(p.path),kind:p.categories.first()?.name||'手记'}));
+for(const item of site.data.milestones)events.push(item);
+events.sort((a,b)=>(b.day+b.hour).localeCompare(a.day+a.hour)); let prev=''; %>
+<ol class="moments"><% for(const e of events){ %><li><time><%= prev===e.day?e.hour:e.day %></time><div><small><%= e.kind %></small><h2><a href="<%= e.href %>"><%= e.name %> <span>→</span></a></h2></div></li><% prev=e.day } %></ol>
+<a class="all" href="/archives/">按分类查看全部文章 →</a></section>

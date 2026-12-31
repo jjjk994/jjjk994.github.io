@@ -4,7 +4,7 @@ const fields = ['slug', 'title', 'category', 'tags', 'description', 'body'];
 const body = $('body');
 const preview = $('preview');
 const site = 'https://jjjk994.github.io/posts/';
-let token, posts = [], opened = null, saved = '', busy = false;
+let token, sections = [], posts = [], opened = null, saved = '', busy = false;
 let previewTimer, revision = 0, activePreview;
 const snapshot = () => JSON.stringify(fields.map(id => $(id).value));
 const dirty = () => saved !== '' && snapshot() !== saved;
@@ -23,9 +23,14 @@ async function api(path, data, signal) {
   let result;
   try { result = await response.json(); }
   catch { throw new Error('服务没有返回有效内容，请检查本地写作台是否正在运行。'); }
-  if (!response.ok || result.error) throw new Error(result.error || '请求没有完成，请稍后重试。');
+  if (!response.ok || result.error) {
+    const error = new Error(result.error || '请求没有完成，请稍后重试。');
+    error.conflict = result.conflict;
+    throw error;
+  }
   return result;
 }
+const write = (action, data) => api(action, {...data, newPost:!opened, version:opened?.version});
 function message(text = '', ok = false, link = '') {
   const panel = $('feedback');
   panel.hidden = !text;
@@ -41,14 +46,55 @@ function message(text = '', ok = false, link = '') {
   }
 }
 function status(label) {
-  $('status').textContent = label || (dirty() ? '有未保存的修改' : opened ? opened.draft ? '草稿已保存' : '已发布' : '尚未编辑');
+  $('status').textContent = label || (dirty() ? '有未保存的修改' : opened?.unpublishPending ? '下架待重试' : opened?.publishPending ? '发布待重试' :
+    opened ? opened.draft ? '草稿已保存' : '已发布' : '尚未编辑');
   $('status').toggleAttribute('data-dirty', dirty());
 }
 function lock(value, label) {
   busy = value;
-  for (const id of ['workspace','posts','save','publish','create']) $(id).disabled = isBusy();
+  for (const id of ['workspace','posts','save','publish','create','deleteDraft','unpublish']) $(id).disabled = isBusy();
+  if (opened?.unpublishPending) $('publish').disabled = true;
   status(label);
 }
+function fillCategories() {
+  const picker = $('categoryPicker');
+  picker.replaceChildren(new Option('自定义分类', ''));
+  const used = new Set();
+  const addGroup = (label, items) => {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const {name, description} of items) {
+      if (!name || used.has(name)) continue;
+      used.add(name);
+      const option = new Option(name, name);
+      if (description) option.title = description;
+      group.append(option);
+    }
+    if (group.children.length) picker.append(group);
+  };
+  for (const section of sections) {
+    addGroup(section.name, section.children.length ? section.children : [section]);
+  }
+  addGroup('其他分类', posts.filter(post => !isGroup(post.category)).map(post => ({name:post.category})));
+  $('categories').replaceChildren(...Array.from(used, name => new Option(name, name)));
+  syncCategory();
+}
+const isGroup = name => sections.some(section => section.children.length && section.name === name);
+function syncCategory() {
+  const picker = $('categoryPicker');
+  picker.value = $('category').value.trim();
+  if (picker.selectedIndex < 0) picker.value = '';
+}
+$('categoryPicker').onchange = () => {
+  const name = $('categoryPicker').value;
+  if (name) {
+    $('category').value = name;
+    $('category').dispatchEvent(new Event('input', {bubbles:true}));
+  } else {
+    $('category').focus();
+    $('category').select();
+  }
+};
 function fillMenu() {
   const picker = $('posts');
   picker.replaceChildren(new Option('打开文章', ''));
@@ -60,14 +106,16 @@ function fillMenu() {
     });
     if (group.children.length) picker.append(group);
   }
-  const categories = new Set(posts.map(x => x.category).filter(Boolean));
-  $('categories').replaceChildren(...Array.from(categories, name => new Option(name, name)));
+  fillCategories();
   picker.value = opened ? String(posts.indexOf(opened)) : '';
 }
 function defaultSlug() {
   const d = new Date();
   const stamp = [d.getFullYear(), d.getMonth()+1, d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2,'0'));
-  return 'note-' + stamp.slice(0,3).join('') + '-' + stamp.slice(3).join('');
+  const base = 'note-' + stamp.slice(0,3).join('') + '-' + stamp.slice(3).join('');
+  let slug = base;
+  for (let i = 2; posts.some(post => post.slug === slug); ++i) slug = base + '-' + i;
+  return slug;
 }
 function openPost(post, resetInputs = true) {
   opened = post;
@@ -82,7 +130,13 @@ function openPost(post, resetInputs = true) {
   $('slug').readOnly = !!post;
   $('slug').title = post ? '已保存文章的网址固定，新网址请新建文章。' : '使用小写英文字母、数字、连字符或下划线';
   $('kind').textContent = !post ? '新文章' : post.draft ? '本地草稿' : '已发布';
-  $('publish').lastChild.textContent = post && !post.draft ? '发布更新' : '发布文章';
+  $('publish').lastChild.textContent = post?.publishPending ? '重试发布' : post?.published ? '发布更新' : '发布文章';
+  $('publish').disabled = isBusy() || !!post?.unpublishPending;
+  $('manage').hidden = !post || !!post.publishPending;
+  $('deleteDraft').hidden = !post?.draft || post.unpublishPending;
+  $('deleteDraft').textContent = post?.published ? '放弃修改' : '删除草稿';
+  $('unpublish').hidden = !post?.published;
+  $('unpublish').textContent = post?.unpublishPending ? '重试下架' : '下架文章';
   saved = snapshot();
   fillMenu();
   reflect(true);
@@ -94,6 +148,7 @@ async function start() {
     if (!state.token || !Array.isArray(state.posts)) throw new Error('写作台数据不完整。');
     token = state.token;
     posts = state.posts;
+    sections = state.sections || [];
     openPost(null);
     lock(false);
   } catch (error) {
@@ -128,12 +183,30 @@ function validate(article, publish) {
   if (!article.title) problem = ['title', '请先填写文章标题。'];
   else if (!/^[a-z0-9](?:[a-z0-9_-]{0,98}[a-z0-9])?$/.test(article.slug)) problem = ['slug', '请填写网址短名，限 1–100 位小写英文字母、数字，中间可用连字符或下划线，例如 my-first-post。'];
   else if (!opened && posts.some(post => post.slug === article.slug)) problem = ['slug', '这个网址已被使用。请换一个短名，或从「打开文章」选择原文章编辑。'];
+  else if (isGroup(article.category)) problem = ['category', '请选择分组下的具体分类，或输入自定义分类。'];
   else if (publish && !article.body.trim()) problem = ['body', '请先写下正文再发布。'];
   if (!problem) return true;
   message(problem[1]);
   if (problem[0] === 'body') switchView(false);
   $(problem[0]).focus();
   return false;
+}
+function applyWrite({slug, post}, reset = false) {
+  posts = posts.filter(item => item.slug !== slug);
+  if (post) posts.unshift(post);
+  openPost(post,reset);
+}
+async function recoverDraft(article) {
+  // The server saves a private copy before building. Only mark the editor
+  // saved if that copy actually matches the current fields.
+  try {
+    const state = await api('state');
+    const post = state.posts.find(item => item.slug === article.slug && item.draft);
+    if (post && fields.every(key => JSON.stringify(article[key]) === JSON.stringify(post[key]))) {
+      posts = state.posts;
+      openPost(post,false);
+    }
+  } catch { /* Keep the current editor and the original error. */ }
 }
 async function persist(publish) {
   if (isBusy()) return;
@@ -142,35 +215,78 @@ async function persist(publish) {
   lock(true, publish ? '正在发布…' : '正在保存…');
   message();
   try {
-    await api(publish ? 'publish' : 'save', article);
-    const stored = { ...opened, ...article, draft: !publish };
-    try {
-      const state = await api('state');
-      token = state.token || token;
-      if (Array.isArray(state.posts)) posts = state.posts;
-    } catch { /* The write succeeded. Preserve the editor even if refreshing the menu fails. */ }
-    const same = posts.find(post => post.slug === article.slug && !!post.draft === !publish);
-    if (publish) posts = posts.filter(post => post.slug !== article.slug || !post.draft);
-    if (!same) posts.unshift(stored);
+    const result = await write(publish ? 'publish' : 'save', article);
     $('slug').value = article.slug;
-    openPost(same || stored, false);
+    applyWrite(result);
     if (publish) message('发布请求已成功提交，网站更新可能需要几分钟。', true, address(article.slug));
     else message('草稿已保存到本机，公开页面未更新。', true);
   } catch (error) {
+    if (!error.conflict) await recoverDraft(article);
     message((publish ? '发布未确认。' : '保存未确认。') + error.message);
   } finally { lock(false); }
 }
 $('save').onclick = () => persist(false);
+const retryNotice = document.createElement('p');
+retryNotice.textContent = '重试会把上次确认发布的版本也写入公开的 Git 历史。即使这次删掉旧内容，别人仍能查看旧版本。如有隐私信息，请取消重试。';
+$('confirmUrl').before(retryNotice);
 $('publish').onclick = () => {
   const article = payload();
   if (isBusy() || !validate(article, true)) return;
   $('articleTitle').textContent = '《' + article.title + '》';
+  retryNotice.hidden = !opened?.publishPending;
   $('confirmUrl').textContent = address(article.slug);
   $('confirmPublish').returnValue = 'cancel';
   $('confirmPublish').showModal();
 };
 $('confirmPublish').onclose = () => {
   if ($('confirmPublish').returnValue === 'publish') persist(true);
+};
+
+const removal = $('confirmDelete');
+function confirmRemoval(unpublish) {
+  if (isBusy() || !opened) return;
+  if (unpublish && dirty() && !validate(payload(),false)) return;
+  const action = unpublish ? '下架文章' : opened.published ? '放弃修改' : '删除草稿';
+  $('deleteTitle').textContent = '确认' + action + '？';
+  $('deleteArticle').textContent = '《' + (unpublish && opened.publishedTitle || opened.title) + '》';
+  $('deleteNote').textContent = unpublish ?
+    '下架后，文章将从公开网站移除。最新内容会保留为本机草稿，已公开的版本仍可在 Git 历史中查看。' :
+    opened.published ? '删除本机修改草稿和未保存的改动，恢复到已发布的版本。公开网站不受影响。' :
+    '这篇本机草稿和未保存的改动将被永久删除。公开网站不受影响。';
+  $('slugCheck').hidden = !unpublish;
+  $('deleteUrl').textContent = address(opened.slug);
+  $('requiredSlug').textContent = opened.slug;
+  $('confirmSlug').value = '';
+  $('confirmAction').disabled = unpublish;
+  $('confirmAction').textContent = '确认' + action;
+  removal.returnValue = 'cancel';
+  removal.showModal();
+  if (unpublish) $('confirmSlug').focus();
+}
+$('deleteDraft').onclick = () => confirmRemoval(false);
+$('unpublish').onclick = () => confirmRemoval(true);
+$('confirmSlug').oninput = () => {
+  $('confirmAction').disabled = $('confirmSlug').value !== opened?.slug;
+};
+removal.onclose = async () => {
+  if (removal.returnValue !== 'confirm' || isBusy() || !opened) return;
+  const {slug, published} = opened;
+  const unpublish = !$('slugCheck').hidden;
+  const confirmSlug = $('confirmSlug').value;
+  if (unpublish && confirmSlug !== slug) return;
+  const article = payload();
+  lock(true, unpublish ? '正在下架…' : '正在删除草稿…');
+  message();
+  try {
+    if (unpublish && dirty()) applyWrite(await write('save', article));
+    const result = unpublish ? await write('unpublish', {slug,confirmSlug}) : await write('delete-draft', {slug});
+    applyWrite(result,true);
+    message(unpublish ? '已提交下架请求，网站更新可能需要几分钟。已保留本机草稿，公开版本仍可在 Git 历史中查看。' :
+      published ? '已放弃本机修改，已发布的文章没有变化。' : '已删除本机草稿。',true);
+  } catch (error) {
+    if (unpublish && !error.conflict) await recoverDraft(article);
+    message((unpublish ? '下架未确认。' : '删除草稿未确认。') + error.message);
+  } finally { lock(false); }
 };
 
 // Use a script-disabled, non-navigable document for server-rendered Markdown.
@@ -276,6 +392,7 @@ function reflect(reset = false, field = '') {
 }
 $('workspace').addEventListener('input', event => {
   message();
+  if (event.target.id === 'category') syncCategory();
   reflect(false, event.target.id);
 });
 function switchView(showPreview) {
@@ -324,7 +441,7 @@ tools.forEach(([label, name], i) => {
   $('tools').append(button);
 });
 document.addEventListener('keydown', event => {
-  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.isComposing || $('confirmPublish').open) return;
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.isComposing || document.querySelector('dialog[open]')) return;
   const key = event.key.toLowerCase();
   if (key === 's') {
     event.preventDefault();

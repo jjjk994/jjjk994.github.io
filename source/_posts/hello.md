@@ -2,7 +2,7 @@
 slug: "hello"
 title: "从 Markdown 到一篇博客"
 date: "2026-12-31 08:16:00"
-categories: ["随笔"]
+categories: ["生活随笔"]
 tags: ["Markdown","Hexo","写作"]
 description: "打开第一篇文章的源文件，从开头的几行信息写到正文，再到本地预览。顺手记下标题、摘要和网址各自适合承担什么工作。"
 ---
@@ -18,7 +18,7 @@ description: "打开第一篇文章的源文件，从开头的几行信息写到
 ```yaml
 ---
 title: "从 Markdown 到一篇博客"
-categories: ["随笔"]
+categories: ["生活随笔"]
 slug: "hello"
 ---
 ```

@@ -1,10 +1,9 @@
-<% const repo='https://github.com/jjjk994/jjjk994.github.io/issues';const thread='[手记] '+page.slug;const outline=toc(page.content,{list_number:false,max_depth:3}); %>
+<% const outline=toc(page.content,{list_number:false,max_depth:3}); %>
 <div class="post-layout"><article class="post"><a class="back" href="/archives/">← 全部文章</a>
 <h1><%= page.title %></h1>
-<div class="meta"><% page.categories.each(c=>{ %><a href="<%= url_for(c.path) %>"><%= c.name %></a><i></i><% }) %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date,'YYYY.MM.DD') %></time><i></i><span class="time">约 <%= Math.max(1,Math.ceil(strip_html(page.content).length/430)) %> 分钟读完</span></div>
+<div class="meta"><% page.categories.each(c=>{ %><a href="<%= section_link(c.name)||url_for(c.path) %>"><%= c.name %></a><i></i><% }) %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date,'YYYY.MM.DD') %></time><i></i><span class="time">约 <%= Math.max(1,Math.ceil(strip_html(page.content).length/430)) %> 分钟读完</span></div>
 <div class="prose"><%- page.content %></div>
 <div class="tags"><% page.tags.each(t=>{ %><a href="<%= url_for(t.path) %>"># <%= t.name %></a><% }) %></div>
 <div class="neighbors"><% if(page.prev){ %><a href="<%= url_for(page.prev.path) %>"><small>← 较新一篇</small><%= page.prev.title %></a><% } %><% if(page.next){ %><a href="<%= url_for(page.next.path) %>"><small>较早一篇 →</small><%= page.next.title %></a><% } %></div>
-<section class="comments"><h2 class="hand">留言</h2><p>欢迎到 GitHub Issues 一起讨论这篇文章。留言会公开显示，请勿填写个人隐私。</p>
-<a href="<%= repo+'/new?title='+encodeURIComponent(thread+' · '+page.title)+'&body='+encodeURIComponent('关于《'+page.title+'》 '+page.permalink+'\n\n') %>" target="_blank" rel="noopener">写留言 ↗</a><a href="<%= repo+'?q='+encodeURIComponent('is:issue in:title "'+thread+'"') %>" target="_blank" rel="noopener">查看讨论 ↗</a></section>
+<%- partial('_partial/discussion',{article:page}) %>
 </article><% if(outline){ %><aside class="outline"><strong>文章目录</strong><%- outline %></aside><% } %></div>

@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import YAML from 'yaml';
@@ -14,6 +14,7 @@ import hljs from 'highlight.js';
 const studio = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(studio);
 const posts = path.join(root, 'source', '_posts');
+const sectionsFile = path.join(root, 'source', '_data', 'sections.json');
 const drafts = path.join(root, '.drafts');
 const pending = path.join(drafts, '.publish-pending');
 const port = Number(process.env.PORT || 17327);
@@ -30,7 +31,7 @@ const renderer = new MarkdownIt({ html:false, linkify:true, highlight(code, lang
 }});
 
 class Problem extends Error {
-  constructor(message, code = 400) { super(message); this.code = code; }
+  constructor(message, code = 400, conflict = false) { super(message); this.code = code; this.conflict = conflict; }
 }
 function check(ok, message, code) { if (!ok) throw new Problem(message, code); }
 function validSlug(value) {
@@ -80,7 +81,7 @@ function decodePost(markdown, slug) {
   const {date} = meta;
   check((!meta.slug || meta.slug === slug) && typeof date === 'string' && date.length > 0,
     '文件名、短名或日期有误，请检查 ' + slug + '.md', 409);
-  const category = Array.isArray(meta.categories) ? meta.categories[0] : meta.categories;
+  const category = Array.isArray(meta.categories) ? meta.categories.at(-1) : meta.categories;
   const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [];
   const data = article({slug, title:meta.title, category:category || '', description:meta.description || '',
     tags, body:m[2].replace(/^\r?\n/, '').replace(/\r?\n$/, '')});
@@ -93,27 +94,57 @@ function encodePost(post) {
   const header = Object.entries(metadata).map(([k,v]) => k + ': ' + JSON.stringify(v)).join('\n');
   return '---\n' + header + '\n---\n\n' + body + '\n';
 }
+async function readSections() {
+  const raw = await read(sectionsFile);
+  let sections;
+  try { sections = JSON.parse(raw?.replace(/^\uFEFF/, '') ?? '[]'); }
+  catch { throw new Problem('请检查 source/_data/sections.json 的 JSON 格式。',409); }
+  check(Array.isArray(sections) && sections.every(group => typeof group?.name === 'string' &&
+    Array.isArray(group.children) && group.children.every(item => typeof item?.name === 'string')),
+    '请检查 source/_data/sections.json 的分类配置。',409);
+  return sections;
+}
+async function readPending() {
+  return JSON.parse(await read(pending) || 'null');
+}
+function decodeDraft(raw, slug) {
+  const data = JSON.parse(raw);
+  check(data.slug === slug, '草稿与文件名不符，请检查 ' + slug + '.json', 409);
+  return {...article(data), date:typeof data.date === 'string' ? data.date : '', draft:true};
+}
+function draftState(data, original, retry) {
+  // After a failed push, local files alone cannot tell us whether this is
+  // an unpublished draft, an update or a removal that needs a retry.
+  const pendingAction = retry?.slug === data.slug ? retry.action || 'publish' : '';
+  const unpublishPending = !original && pendingAction === 'unpublish';
+  return {...data, draft:true, date:original?.date || data.date, published:!!original || unpublishPending,
+    publishedTitle:original?.title, unpublishPending, publishPending:pendingAction === 'publish'};
+}
+async function readEntry(slug, retry) {
+  const source = await read(path.join(posts,slug+'.md'));
+  const raw = await read(path.join(drafts,slug+'.json'));
+  const original = source === null ? null : decodePost(source,slug);
+  const post = raw === null ? original : draftState(decodeDraft(raw,slug),original,retry);
+  // A second tab can change the draft, the public version or the pending action.
+  if (post) post.version = createHash('sha256').update(JSON.stringify([
+    slug, source, raw, retry?.slug === slug ? retry : null,
+  ])).digest('hex');
+  return {original, post};
+}
 async function listPosts() {
-  const entries = new Map();
-  for (const file of await fs.readdir(posts)) {
-    if (!file.endsWith('.md')) continue;
-    const slug = file.slice(0,-3);
-    if (!validSlug(slug)) continue;
-    const raw = await read(path.join(posts, file));
-    if (raw !== null) entries.set(slug, decodePost(raw,slug));
+  const slugs = new Set(), entries = [];
+  const retry = await readPending();
+  for (const [dir,ext] of [[posts,'.md'],[drafts,'.json']]) {
+    for (const file of await fs.readdir(dir)) {
+      const slug = file.slice(0,-ext.length);
+      if (file.endsWith(ext) && validSlug(slug)) slugs.add(slug);
+    }
   }
-  for (const file of await fs.readdir(drafts)) {
-    if (!file.endsWith('.json')) continue;
-    const slug = file.slice(0,-5);
-    if (!validSlug(slug)) continue;
-    const raw = await read(path.join(drafts, file));
-    if (raw === null) continue;
-    const data = JSON.parse(raw);
-    check(data.slug === slug, '草稿与文件名不符，请检查 ' + file, 409);
-    const original = entries.get(slug);
-    entries.set(slug, {...article(data), date:original?.date || data.date || '', draft:true, published:!!original});
+  for (const slug of slugs) {
+    const {post} = await readEntry(slug,retry);
+    if (post) entries.push(post);
   }
-  return [...entries.values()].sort((a,b) => b.date.localeCompare(a.date));
+  return entries.sort((a,b) => b.date.localeCompare(a.date));
 }
 
 async function command(binary, args, error, options = {}) {
@@ -131,7 +162,7 @@ async function cleanMain() {
     '项目还有其他改动，已暂停发布。请先单独处理这些改动，再重试。',409);
   return git('rev-parse','--verify','HEAD');
 }
-async function generate(post, head) {
+async function generate(post, head, removing) {
   const base = await fs.mkdtemp(path.join(drafts,'build-'));
   const site = path.join(base,'site');
   try {
@@ -145,30 +176,40 @@ async function generate(post, head) {
     await staged('checkout-index','-a');
     const relative = 'source/_posts/' + post.slug + '.md';
     const target = path.join(site,relative);
-    await regular(path.dirname(target));
-    await atomic(target,encodePost(post));
+    // An empty _posts directory is absent from the tree after the last removal.
+    await regular(path.dirname(target),true);
+    if (removing) await fs.unlink(target);
+    else await atomic(target,encodePost(post));
     const docs = path.join(site,'docs');
     await fs.rm(docs,{recursive:true,force:true});
     await fs.symlink(path.join(root,'node_modules'), path.join(site,'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
     await command(process.execPath,[path.join(root,'node_modules','hexo','bin','hexo'),'generate'],
       'Hexo 生成失败，请检查文章的 Markdown、分类和标签。',{cwd:site});
     const route = '/posts/' + post.slug + '/';
-    const index = await read(path.join(docs,'search.json'));
-    check(index && JSON.parse(index).some(p => p.path === route && p.title === post.title) &&
-      (await fs.stat(path.join(docs,'posts',post.slug,'index.html'))).size > 0 &&
-      (await fs.stat(path.join(docs,'index.html'))).size > 0,
-      '生成的站点缺少该文章或首页，发布已中止。',409);
+    const index = JSON.parse(await fs.readFile(path.join(docs,'search.json'),'utf8'));
+    let page;
+    try { page = await fs.stat(path.join(docs,'posts',post.slug,'index.html')); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    check(Array.isArray(index) && (await fs.stat(path.join(docs,'index.html'))).size > 0,
+      '生成的站点缺少首页或搜索索引，操作已中止。',409);
+    if (removing) {
+      check(!page && !index.some(p => p.path === route), '生成结果中仍有这篇文章，下架已中止。',409);
+    } else {
+      check(page?.size > 0 && index.some(p => p.path === route && p.title === post.title),
+        '生成的站点缺少该文章，发布已中止。',409);
+    }
     await staged('add','-A','--',relative,'docs');
     const tree = await staged('write-tree');
     if (tree === await git('rev-parse',head+'^{tree}')) return head;
-    return command('git',['commit-tree',tree,'-p',head,'-m','发布文章：' + post.title],
+    const summary = removing ? '下架文章：' + post.slug : '发布文章：' + post.title;
+    return command('git',['commit-tree',tree,'-p',head,'-m',summary],
       '无法创建发布提交，请先配置本地 Git 用户名和邮箱。');
   } finally {
     // Never follow the dependency junction while removing the temporary build.
     await fs.rm(base,{recursive:true,force:true,maxRetries:3,retryDelay:150});
   }
 }
-async function publish(post, draftFile) {
+function validatePublication(post) {
   check(post.body.trim(), '请填写正文。');
   for (const value of [post.category,...post.tags]) {
     check(value.length <= 80 && !/[\\/:*?"<>|%#]/.test(value) && !/[. ]$/.test(value) &&
@@ -176,43 +217,90 @@ async function publish(post, draftFile) {
   }
   check(![post.body,post.title,post.description,...post.tags,post.category].some(s => s.includes('{%')),
     '写作台不执行 Hexo 模板指令，请移除模板起始标记。');
+}
+async function syncPublication(post, action) {
+  const removing = action === 'unpublish';
   const head = await cleanMain();
   const upstream = await git('rev-parse','--verify','refs/remotes/origin/main');
-  const retry = JSON.parse(await read(pending) || 'null');
+  const retry = await readPending();
   if (head !== upstream) {
-    check(retry && retry.slug === post.slug && retry.commit === head && retry.base === upstream,
-      '本地有尚未同步的提交，请先重试上次的文章或检查 main 与 origin/main 的差异。',409);
+    check(retry && retry.slug === post.slug && retry.commit === head && retry.base === upstream &&
+      (retry.action || 'publish') === action,
+      '本地有尚未同步的提交，请先重试上次的操作或检查 main 与 origin/main 的差异。',409);
   }
-  const commit = await generate(post,head);
+  // Retry the exact removal commit. Newer draft content must stay private.
+  const retryRemoval = removing && retry?.action === 'unpublish' && retry.slug === post.slug && retry.commit === head;
+  const commit = retryRemoval ? head : await generate(post,head,removing);
   check(await cleanMain() === head && await git('rev-parse','refs/remotes/origin/main') === upstream,
     '构建期间仓库发生了变化，发布已中止。',409);
   if (commit !== head) {
-    await atomic(pending,JSON.stringify({slug:post.slug, commit, base:upstream}));
+    await atomic(pending,JSON.stringify({slug:post.slug, action, commit, base:upstream}));
     await command('git',['merge','--ff-only',commit], '本地分支不能安全快进，请检查项目状态。');
+    if (removing) await regular(posts,true);
   }
   check(await cleanMain() === commit, '发布前发现其他改动，请检查项目状态。',409);
   // Push exactly the verified commit. No force, no publication of unrelated branches or tags.
   await command('git',['push','--no-follow-tags','origin',commit + ':refs/heads/main'],
-    '尚未确认推送成功。检查网络、Git 登录和远端分支后，重新发布同一篇即可。',
+    '尚未确认推送成功。请检查网络、Git 登录和远端分支，然后重试' + (removing ? '下架' : '发布') + '这篇文章。',
     {env:{...process.env,GIT_TERMINAL_PROMPT:'0'}});
   await fs.rm(pending,{force:true});
-  await fs.rm(draftFile,{force:true});
   return {ok:true, slug:post.slug, commit};
 }
 
 let writing = false;
-async function persist(input, publishing) {
-  check(!writing,'正在处理上一条保存或发布请求，请稍后重试。',409);
+async function persist(input, action) {
+  check(!writing,'正在处理上一条请求，请稍后重试。',409);
   writing = true;
   try {
-    const post = article(input);
-    const draft = path.join(drafts,post.slug+'.json');
-    const source = await read(path.join(posts,post.slug+'.md'));
-    const firstDate = source === null ? '' : decodePost(source,post.slug).date;
-    post.date = firstDate || nowShanghai();
-    await atomic(draft,JSON.stringify(post,null,2)+'\n');
-    if (!publishing) return {ok:true, slug:post.slug};
-    try { return await publish(post,draft); }
+    const {slug} = input;
+    check(validSlug(slug), '请检查文章短名。');
+    const removing = action === 'unpublish';
+    if (removing) check(input.confirmSlug === slug, '请输入完全相同的网址短名，才能下架文章。');
+    const draft = path.join(drafts,slug+'.json');
+    const retry = await readPending();
+    const {original, post:current} = await readEntry(slug,retry);
+    const unpublishPending = current?.unpublishPending;
+    let post;
+    if (!removing && action !== 'delete-draft') {
+      post = article(input);
+      check(!(await readSections()).some(group => group.children.length && group.name === post.category),
+        '请选择分组下的具体分类，或输入自定义分类。');
+    }
+    if (action === 'delete-draft' && !current?.draft) {
+      throw new Problem('这篇文章没有本地草稿。请先复制当前内容，再刷新页面核对最新版本。',input.version ? 409 : 404,true);
+    }
+    if (input.newPost ? current : !current || input.version !== current.version) {
+      throw new Problem(input.newPost ? '这个短名已被使用。请更换短名，或刷新后打开原文章。' :
+        '这篇文章已在别处修改或删除，操作已取消。请先复制当前内容，再刷新页面核对最新版本。',409,true);
+    }
+    if (retry?.slug === slug && (retry.action || 'publish') === 'publish') {
+      check(action === 'publish' || action === 'save', '请先完成上次的发布操作，再删除草稿或下架文章。',409);
+    }
+    if (action === 'delete-draft') {
+      check(!unpublishPending, '请先完成上次的下架操作，再删除本机备份。',409);
+      await fs.unlink(draft);
+      return {ok:true, slug, post:(await readEntry(slug,retry)).post};
+    }
+    if (removing) {
+      check(original || unpublishPending, '找不到要下架的公开文章。',404);
+      if (current.draft) post = current;
+      else {
+        check(original,'下架备份丢失，请先检查本机草稿。',409);
+        post = {...article(original), date:original.date};
+        await atomic(draft,JSON.stringify(post,null,2)+'\n');
+      }
+    } else {
+      check(!unpublishPending || action === 'save', '请先完成上次的下架操作，再重新发布。',409);
+      post.date = original?.date || nowShanghai();
+      await atomic(draft,JSON.stringify(post,null,2)+'\n');
+      if (action === 'save') return {ok:true, slug, post:(await readEntry(slug,retry)).post};
+    }
+    try {
+      if (!removing) validatePublication(post);
+      const result = await syncPublication(post,action);
+      if (!removing) await fs.rm(draft,{force:true});
+      return {...result, post:(await readEntry(slug,null)).post};
+    }
     catch (err) {
       throw new Problem('本机已保留草稿。' + (err instanceof Problem ? err.message : '请检查本地文件及构建结果后重试。'),409);
     }
@@ -255,7 +343,7 @@ const server = http.createServer(async (req,res) => {
     const route = req.url.split('?',1)[0];
     check(req.headers.host === host && (!req.headers.origin || req.headers.origin === origin),'只允许本机写作台访问。',403);
     if (req.method === 'GET') {
-      if (route === '/api/state') return json({token,posts:await listPosts()});
+      if (route === '/api/state') return json({token,posts:await listPosts(),sections:await readSections()});
       let resource = resources.get(route);
       if (/^\/math\/fonts\/KaTeX_[a-zA-Z0-9_-]+\.woff2$/.test(route)) {
         resource = [path.join(root,'node_modules/katex/dist/fonts',path.basename(route)),'font/woff2'];
@@ -265,13 +353,13 @@ const server = http.createServer(async (req,res) => {
       res.writeHead(200,{'Content-Type':resource[1]});
       return res.end(file);
     }
-    check(req.method === 'POST' && ['/api/save','/api/publish','/api/preview'].includes(route),'接口不存在。',404);
+    check(req.method === 'POST' && ['/api/save','/api/publish','/api/preview','/api/delete-draft','/api/unpublish'].includes(route),'接口不存在。',404);
     check(req.headers.origin === origin && req.headers['x-studio-token'] === token,'写作台验证失败，请复制未保存的内容后刷新。',403);
     const data = await requestData(req);
     if (route === '/api/preview') return json({html:renderer.render(verifyBody(data.body))});
-    return json(await persist(data,route === '/api/publish'));
+    return json(await persist(data,route.slice('/api/'.length)));
   } catch (err) {
-    if (err instanceof Problem) return json({error:err.message},err.code);
+    if (err instanceof Problem) return json({error:err.message, conflict:err.conflict},err.code);
     json({error:'操作失败，请检查文章头部、草稿格式及目录权限。'},500);
   }
 });
@@ -284,7 +372,7 @@ function openBrowser() {
   browser.on('error',() => console.log('请手动打开 ' + origin));
   browser.unref();
 }
-await regular(posts);
+await regular(posts,true);
 await regular(drafts,true);
 server.on('error', err => {
   console.error(err.code === 'EADDRINUSE' ? '端口已被占用。若已启动写作台，请打开 ' + origin : '写作台启动失败：' + err.message);

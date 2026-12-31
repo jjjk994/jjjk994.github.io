@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>高等数学 · 希忘的手记</title>
+<meta name="description" content="用一条移动的割线，理解极限和导数。">
+<meta name="author" content="jjjk994">
+<meta property="og:title" content="高等数学 · 希忘的手记">
+<meta property="og:description" content="用一条移动的割线，理解极限和导数。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jjjk994.github.io/college/calculus/">
+<link rel="alternate" type="application/atom+xml" title="希忘的手记" href="/atom.xml">
+<link rel="icon" type="image/svg+xml" href="/images/pen.svg">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/type/pen.css">
+<link rel="stylesheet" href="/ink.css">
+<link rel="stylesheet" href="/journal.css">
+<link rel="stylesheet" href="/math/katex.min.css">
+<script src="/ink.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap bar">
+<a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
+<nav id="site-nav" aria-label="网站导航">
+
+  <div class="nav-group">
+    <a href="/" >首页</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/college/" aria-current="page">大学学习</a>
+
+    <button class="expand" aria-label="大学学习子栏目" aria-controls="sub-college" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-college"><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/security/" >网络安全学习</a>
+
+    <button class="expand" aria-label="网络安全学习子栏目" aria-controls="sub-security" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-security"><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/projects/" >我的项目</a>
+
+    <button class="expand" aria-label="我的项目子栏目" aria-controls="sub-projects" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-projects"><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/life/" >生活随笔</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/timeline/" >成长时间轴</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/friends/" >友情链接</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/about/" >关于我</a>
+
+  </div>
+
+<div class="nav-extra"><a href="/archives/">全部文章</a><a href="/guestbook/">留言板</a></div>
+</nav>
+<div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+<button id="toggle-nav" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<main id="main" class="wrap">
+<section class="inner shelf"><header class="titlepage"><div>
+<a class="back" href="/college/">← 大学学习</a>
+<h1 class="hand">高等数学</h1><p>用一条移动的割线，理解极限和导数。</p></div><img width="160" height="104" src="/images/notes.svg" alt=""></header>
+
+
+  <div class="topic-tabs"><a href="/college/intro/" >计算机导论</a><a href="/college/calculus/" aria-current="page">高等数学</a><a href="/college/structures/" >数据结构</a></div>
+
+<link rel="stylesheet" href="/college.css">
+<section class="practice" data-topic="calculus" aria-labelledby="practice-title">
+
+  <h2 id="practice-title">从割线到切线</h2>
+  <p>在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 上固定一点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>。拖动滑块，让 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(1+h,(1+h)^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 从两侧靠近 P。</p>
+  <div class="slope-lab">
+    <svg class="slope-plot" viewBox="0 0 360 248" role="img" aria-labelledby="slope-title slope-description">
+      <title id="slope-title">抛物线上的割线与切线</title>
+      <desc id="slope-description">P 为 (1, 1)，Q 为 (2, 4)，割线斜率为 3，切线斜率为 2。</desc>
+      <path class="plot-grid" d="M204 10V216M312 10V216M16 24H340M16 72H340M16 120H340M16 168H340"/>
+      <path class="plot-axes" d="M16 216H347M341 212L347 216L341 220M96 231V8M92 14L96 8L100 14"/>
+      <g text-anchor="middle"><text x="84" y="235">0</text><text x="204" y="235">1</text><text x="312" y="235">2</text><text x="347" y="235">x</text><text x="80" y="16">y</text></g>
+      <g text-anchor="end"><text x="86" y="173">1</text><text x="86" y="125">2</text><text x="86" y="77">3</text><text x="86" y="29">4</text></g>
+      <path class="plot-curve" d="M15 189Q168.9 291.6 322.8 4.32"/>
+      <text class="curve-name" x="157" y="115">y = x²</text>
+      <path class="plot-tangent" d="M150 216L339 48"/>
+      <line class="plot-secant" x1="168" y1="216" x2="321" y2="12"/>
+      <circle class="plot-point" cx="204" cy="168" r="5"/><text x="214" y="188">P</text>
+      <g class="plot-q" transform="translate(312 24)"><circle class="plot-point" r="5"/><text x="-17" y="-7">Q</text></g>
+    </svg>
+    <div class="slope-controls">
+      <div class="slope-key"><span>割线 PQ</span><span>过 P 的切线</span></div>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mi>h</mi></mfrac><mo>=</mo><mn>2</mn><mo>+</mo><mi>h</mi><mspace width="1em"/><mo stretchy="false">(</mo><mi>h</mi><mo mathvariant="normal">≠</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{(1+h)^2-1}{h}=2+h \quad (h\ne0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">h</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>
+      <label for="slope-h">横坐标之差 <b>h = <span data-h>1</span></b></label>
+      <input id="slope-h" type="range" min="-1" max="1" step="0.01" value="1">
+      <div class="slope-ticks" aria-hidden="true"><span>−1</span><span>0</span><span>1</span></div>
+      <output for="slope-h" aria-live="polite">割线斜率 = 3</output>
+      <p>当 h 趋近于 0 时，割线斜率趋近于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f&#x27;(1)=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>。</p>
+    </div>
+  </div>
+
+  <noscript>请启用 JavaScript 来操作这个练习。</noscript>
+</section>
+<script src="/college.js" defer></script>
+
+
+
+
+</section>
+</main>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/archives/">归档</a><a href="/guestbook/">留言板</a><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+</body></html>

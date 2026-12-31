@@ -16,6 +16,7 @@
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="/type/pen.css">
 <link rel="stylesheet" href="/ink.css">
+<link rel="stylesheet" href="/journal.css">
 
 <script src="/ink.js" defer></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -23,9 +24,62 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap bar">
 <a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
-<nav aria-label="网站导航"><a href="/" aria-current="page">首页</a><a href="/archives/" >归档</a><a href="/projects/" >项目</a><a href="/about/" >关于</a></nav>
+<nav id="site-nav" aria-label="网站导航">
+
+  <div class="nav-group">
+    <a href="/" aria-current="page">首页</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/college/" >大学学习</a>
+
+    <button class="expand" aria-label="大学学习子栏目" aria-controls="sub-college" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-college"><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/security/" >网络安全学习</a>
+
+    <button class="expand" aria-label="网络安全学习子栏目" aria-controls="sub-security" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-security"><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/projects/" >我的项目</a>
+
+    <button class="expand" aria-label="我的项目子栏目" aria-controls="sub-projects" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-projects"><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/life/" >生活随笔</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/timeline/" >成长时间轴</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/friends/" >友情链接</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/about/" >关于我</a>
+
+  </div>
+
+<div class="nav-extra"><a href="/archives/">全部文章</a><a href="/guestbook/">留言板</a></div>
+</nav>
 <div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+<button id="toggle-nav" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
 <main id="main" class="wrap"><section class="hero">
 <div class="hello"><h1 class="hand">你好，我是<span>希忘<svg viewBox="0 0 130 20" preserveAspectRatio="none"><path d="M4 14Q65 -1 125 9Q80 8 33 17"/></svg></span>。</h1>
@@ -34,10 +88,11 @@
 <a class="github" href="https://github.com/jjjk994" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.25 11.25 0 0 0-3.56 21.92c.56.1.76-.25.76-.54v-2.1c-3.12.67-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.17 1.72 1.17 1 1.72 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.52-2.49-.28-5.11-1.24-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.6 10.6 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98a4.33 4.33 0 0 1 1.16 3.02c0 4.32-2.63 5.26-5.13 5.54.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .9Z"/></svg> GitHub <span>↗</span></a></div></div>
 <img class="desk" width="630" height="342" fetchpriority="high" src="/images/desk.svg" alt="一只笑眯眯的小猫在书桌前敲代码，身边有热咖啡、书本和绿植">
 </section>
-<section id="latest"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M6 4q8-1 18 0l1 24q-10-1-19 0z" fill="var(--pale)"/><path d="M10 4v23m3-18h8m-8 4h6M3 9h5m-5 7h5m-5 7h5"/><path fill="#ffdd7d" d="M20 3v13l3-3 3 2V3z"/></svg>最新文章</h2><a class="all" href="/archives/">全部文章 <span>→</span></a></div>
+<div class="home-grid">
+  <section id="latest"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M6 4q8-1 18 0l1 24q-10-1-19 0z" fill="var(--pale)"/><path d="M10 4v23m3-18h8m-8 4h6M3 9h5m-5 7h5m-5 7h5"/><path fill="#ffdd7d" d="M20 3v13l3-3 3 2V3z"/></svg>最新文章</h2><a class="all" href="/archives/">全部文章 <span>→</span></a></div>
 
 <article class="entry"><a href="/posts/notifications/"><img width="160" height="104" src="/images/letter.svg" alt="">
-<div><div class="meta"><span>项目开发</span><i></i><time datetime="2026-12-31T00:48:00.000Z">2026.12.31</time></div>
+<div><div class="meta"><span>邮知校园助手</span><i></i><time datetime="2026-12-31T00:48:00.000Z">2026.12.31</time></div>
 <h3>校园通知，什么时候值得响一声？</h3><p>第一次同步读到十几篇公告，应该提醒几次？试着给校园通知做减法，把真正要紧的日期留下来。</p></div><span class="next" aria-hidden="true">↗</span></a></article>
 
 <article class="entry"><a href="/posts/first-release/"><img width="160" height="104" src="/images/release.svg" alt="">
@@ -45,11 +100,22 @@
 <h3>第一次发版，Git 标签该打在哪里？</h3><p>安装包里已经有了新功能，发布页上的源码却少了一次提交。用三行命令，看看 Git 标签到底指向哪里。</p></div><span class="next" aria-hidden="true">↗</span></a></article>
 
 <article class="entry"><a href="/posts/hello/"><img width="160" height="104" src="/images/notes.svg" alt="">
-<div><div class="meta"><span>随笔</span><i></i><time datetime="2026-12-31T00:16:00.000Z">2026.12.31</time></div>
+<div><div class="meta"><span>生活随笔</span><i></i><time datetime="2026-12-31T00:16:00.000Z">2026.12.31</time></div>
 <h3>从 Markdown 到一篇博客</h3><p>打开第一篇文章的源文件，从开头的几行信息写到正文，再到本地预览。顺手记下标题、摘要和网址各自适合承担什么工作。</p></div><span class="next" aria-hidden="true">↗</span></a></article>
 
-</section>
+
+
+  </section>
+  <aside class="directory" id="directory"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M4 4h21v24H4z" fill="var(--pale)"/><path d="M8 10h12M8 16h12M8 22h8"/><path fill="#ffdd7d" d="M22 4v13l3-3 3 3V4z"/></svg>手记目录</h2></div>
+<div class="shelf-mini"><a href="/college/"><img src="/images/college.svg" width="160" height="104" alt=""><strong>大学学习</strong><span>→</span></a>
+<div><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div></div><div class="shelf-mini"><a href="/security/"><img src="/images/security.svg" width="160" height="104" alt=""><strong>网络安全学习</strong><span>→</span></a>
+<div><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div></div><div class="shelf-mini"><a href="/projects/"><img src="/images/ai.svg" width="160" height="104" alt=""><strong>我的项目</strong><span>→</span></a>
+<div><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div></div><div class="shelf-mini"><a href="/life/"><img src="/images/diary.svg" width="160" height="104" alt=""><strong>生活随笔</strong><span>→</span></a>
+</div>
+  <div class="mini-links"><a href="/timeline/">成长时间轴</a><a href="/friends/">友情链接</a><a href="/guestbook/">留言板</a></div>
+  </aside>
+</div>
 </main>
-<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/archives/">归档</a><a href="/guestbook/">留言板</a><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
 <dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
 </body></html>

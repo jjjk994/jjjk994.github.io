@@ -16,6 +16,7 @@
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="/type/pen.css">
 <link rel="stylesheet" href="/ink.css">
+<link rel="stylesheet" href="/journal.css">
 
 <script src="/ink.js" defer></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -23,21 +24,74 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap bar">
 <a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
-<nav aria-label="网站导航"><a href="/" >首页</a><a href="/archives/" >归档</a><a href="/projects/" >项目</a><a href="/about/" >关于</a></nav>
+<nav id="site-nav" aria-label="网站导航">
+
+  <div class="nav-group">
+    <a href="/" >首页</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/college/" >大学学习</a>
+
+    <button class="expand" aria-label="大学学习子栏目" aria-controls="sub-college" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-college"><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/security/" >网络安全学习</a>
+
+    <button class="expand" aria-label="网络安全学习子栏目" aria-controls="sub-security" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-security"><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/projects/" >我的项目</a>
+
+    <button class="expand" aria-label="我的项目子栏目" aria-controls="sub-projects" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-projects"><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/life/" aria-current="page">生活随笔</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/timeline/" >成长时间轴</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/friends/" >友情链接</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/about/" >关于我</a>
+
+  </div>
+
+<div class="nav-extra"><a href="/archives/">全部文章</a><a href="/guestbook/">留言板</a></div>
+</nav>
 <div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+<button id="toggle-nav" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
 <main id="main" class="wrap">
 <div class="post-layout"><article class="post"><a class="back" href="/archives/">← 全部文章</a>
 <h1>从 Markdown 到一篇博客</h1>
-<div class="meta"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a><i></i><time datetime="2026-12-31T00:16:00.000Z">2026.12.31</time><i></i><span class="time">约 2 分钟读完</span></div>
+<div class="meta"><a href="/life/">生活随笔</a><i></i><time datetime="2026-12-31T00:16:00.000Z">2026.12.31</time><i></i><span class="time">约 2 分钟读完</span></div>
 <div class="prose"><p>这篇文章在文件夹里叫 <code>hello.md</code>。打开它，第一行是三个短横线。要一直往下翻到第二排短横线，才会碰到你现在读到的这句话。</p>
 <p>源文件和网页之间隔着什么？拿这篇博客本身做个例子，刚好能讲清楚。</p>
 <h2 id="part-6">藏在正文前面的几行字</h2>
 <p>文件开头那段信息叫 Front Matter。Hexo 读完它，就知道这篇文章叫什么，放在哪个分类里，和其他文章按什么时间排列。抽出其中几行，是这样的：</p>
 <pre><code class="language-yaml"><span class="hljs-meta">---</span>
 <span class="hljs-attr">title:</span> <span class="hljs-string">&quot;从 Markdown 到一篇博客&quot;</span>
-<span class="hljs-attr">categories:</span> [<span class="hljs-string">&quot;随笔&quot;</span>]
+<span class="hljs-attr">categories:</span> [<span class="hljs-string">&quot;生活随笔&quot;</span>]
 <span class="hljs-attr">slug:</span> <span class="hljs-string">&quot;hello&quot;</span>
 <span class="hljs-meta">---
 </span></code></pre>
@@ -53,10 +107,26 @@
 </div>
 <div class="tags"><a href="/tags/Markdown/"># Markdown</a><a href="/tags/Hexo/"># Hexo</a><a href="/tags/%E5%86%99%E4%BD%9C/"># 写作</a></div>
 <div class="neighbors"><a href="/posts/first-release/"><small>← 较新一篇</small>第一次发版，Git 标签该打在哪里？</a></div>
-<section class="comments"><h2 class="hand">留言</h2><p>欢迎到 GitHub Issues 一起讨论这篇文章。留言会公开显示，请勿填写个人隐私。</p>
-<a href="https://github.com/jjjk994/jjjk994.github.io/issues/new?title=%5B%E6%89%8B%E8%AE%B0%5D%20hello%20%C2%B7%20%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2&amp;body=%E5%85%B3%E4%BA%8E%E3%80%8A%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2%E3%80%8B%20https%3A%2F%2Fjjjk994.github.io%2Fposts%2Fhello%2F%0A%0A" target="_blank" rel="noopener">写留言 ↗</a><a href="https://github.com/jjjk994/jjjk994.github.io/issues?q=is%3Aissue%20in%3Atitle%20%22%5B%E6%89%8B%E8%AE%B0%5D%20hello%22" target="_blank" rel="noopener">查看讨论 ↗</a></section>
+
+<link rel="stylesheet" href="/discussion.css">
+<section class="comments discussion" data-thread="[手记] hello" data-lead="关于《从 Markdown 到一篇博客》 https://jjjk994.github.io/posts/hello/" aria-label="文章留言">
+<h2 class="hand">留言</h2>
+  <p class="discussion-intro">对这篇手记有想法，欢迎一起讨论。</p>
+  <div class="discussion-tools">
+    <button type="button" data-load-discussion hidden>加载留言</button>
+    <a data-write-discussion href="https://github.com/jjjk994/jjjk994.github.io/issues/new?title=%5B%E6%89%8B%E8%AE%B0%5D%20hello%20%C2%B7%20%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2&amp;body=%E5%85%B3%E4%BA%8E%E3%80%8A%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2%E3%80%8B%20https%3A%2F%2Fjjjk994.github.io%2Fposts%2Fhello%2F%0A%0A" target="_blank" rel="noopener noreferrer">写留言 ↗</a>
+    <a data-open-discussion href="https://github.com/jjjk994/jjjk994.github.io/issues?q=is%3Aissue%20in%3Atitle%20%22%5B%E6%89%8B%E8%AE%B0%5D%20hello%22" target="_blank" rel="noopener noreferrer">在 GitHub 查看 ↗</a>
+  </div>
+  <p class="discussion-tip">点击加载后才会从 GitHub 读取公开留言。发言或回复需登录 GitHub，请保留预填的标题前缀，勿填写个人隐私。</p>
+  <noscript>可以通过上面的链接前往 GitHub 查看留言。</noscript>
+  <p data-discussion-status role="status"></p>
+  <div data-discussion-list></div>
+  <button type="button" data-more-issues hidden>加载更多留言</button>
+</section>
+<script src="/discussion.js" defer></script>
+
 </article><aside class="outline"><strong>文章目录</strong><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#part-6"><span class="toc-text">藏在正文前面的几行字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-19"><span class="toc-text">把小标题当成路标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-28"><span class="toc-text">发出去之前，看两遍</span></a></li></ol></aside></div>
 </main>
-<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/archives/">归档</a><a href="/guestbook/">留言板</a><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
 <dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
 </body></html>

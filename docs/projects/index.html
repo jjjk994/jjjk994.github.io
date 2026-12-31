@@ -16,6 +16,7 @@
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="/type/pen.css">
 <link rel="stylesheet" href="/ink.css">
+<link rel="stylesheet" href="/journal.css">
 
 <script src="/ink.js" defer></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -23,14 +24,72 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap bar">
 <a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
-<nav aria-label="网站导航"><a href="/" >首页</a><a href="/archives/" >归档</a><a href="/projects/" aria-current="page">项目</a><a href="/about/" >关于</a></nav>
+<nav id="site-nav" aria-label="网站导航">
+
+  <div class="nav-group">
+    <a href="/" >首页</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/college/" >大学学习</a>
+
+    <button class="expand" aria-label="大学学习子栏目" aria-controls="sub-college" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-college"><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/security/" >网络安全学习</a>
+
+    <button class="expand" aria-label="网络安全学习子栏目" aria-controls="sub-security" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-security"><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/projects/" aria-current="page">我的项目</a>
+
+    <button class="expand" aria-label="我的项目子栏目" aria-controls="sub-projects" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-projects"><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/life/" >生活随笔</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/timeline/" >成长时间轴</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/friends/" >友情链接</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/about/" >关于我</a>
+
+  </div>
+
+<div class="nav-extra"><a href="/archives/">全部文章</a><a href="/guestbook/">留言板</a></div>
+</nav>
 <div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+<button id="toggle-nav" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<main id="main" class="wrap"><section class="inner projects"><h1 class="hand">我的项目</h1>
-<article><img src="/images/letter.svg" alt="" width="160" height="104"><div><h2>校园通知提醒</h2><p>一个手机提醒工具的设计笔记。从公告第一次同步开始，想清楚哪些消息收进列表就够了，哪些值得在截止前提醒。</p><a href="/posts/notifications/">读开发手记 →</a></div></article>
-<article><img src="/images/notes.svg" alt="" width="160" height="104"><div><h2>希忘的手记</h2><p>你正在看的这个博客。用 Hexo 把 Markdown 变成网页，再交给 GitHub Pages 发布。配套的本地写作台可以保存草稿、实时预览和发布文章。</p><a target="_blank" rel="noopener" href="https://github.com/jjjk994/jjjk994.github.io">查看 GitHub 源码 ↗</a></div></article></section>
+<main id="main" class="wrap">
+<section class="inner project-page"><header class="titlepage"><div>
+
+<h1 class="hand">我的项目</h1><p>从一个具体的小麻烦出发，把设计选择、开发过程和验证方法记在一起。</p></div><img width="160" height="104" src="/images/ai.svg" alt=""></header>
+
+<div class="subjects"><a href="/projects/youzhi/"><img src="/images/letter.svg" alt="" width="160" height="104"><div><h2>邮知校园助手</h2><p>把零散的校园公告整理成一份清单，让重要的截止时间更容易被看见。</p></div><b>→</b></a><a href="/projects/ai/"><img src="/images/ai.svg" alt="" width="160" height="104"><div><h2>AI 编程实践</h2><p>拿这本手记做例子，看看怎样和 AI 一起拆解任务、检查代码、验证结果。</p></div><b>→</b></a></div>
+<div class="section-head"><h2>GitHub 公开项目</h2><a class="all" target="_blank" rel="noopener" href="https://github.com/jjjk994?tab=repositories">全部仓库 ↗</a></div>
+<div class="repos"><a target="_blank" rel="noopener" href="https://github.com/jjjk994/jjjk994.github.io"><h3>希忘的手记 <span>↗</span></h3><p>这本手记的页面、手绘主题和本地写作台。</p><small><i></i>JavaScript · jjjk994.github.io</small></a><a target="_blank" rel="noopener" href="https://github.com/jjjk994/hedui-checker"><h3>核对助手 <span>↗</span></h3><p>在本机对照成绩报告和课程摘要，把差异定位到原始证据。</p><small><i></i>Python · hedui-checker</small></a><a target="_blank" rel="noopener" href="https://github.com/jjjk994/ToolGate"><h3>ToolGate <span>↗</span></h3><p>在本地模拟 AI 工具调用，记录权限检查和人工确认过程。</p><small><i></i>Python · ToolGate</small></a><a target="_blank" rel="noopener" href="https://github.com/jjjk994/SizeLens"><h3>SizeLens <span>↗</span></h3><p>对比构建产物的体积变化，生成可交互的报告。</p><small><i></i>HTML · SizeLens</small></a></div></section>
 </main>
-<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/archives/">归档</a><a href="/guestbook/">留言板</a><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
 <dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
 </body></html>

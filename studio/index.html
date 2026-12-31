@@ -32,6 +32,10 @@
       <label class="picker"><svg><use href="#open"/></svg><select id="posts" aria-label="打开文章" disabled><option>打开文章</option></select><svg><use href="#down"/></svg></label>
       <button id="create" class="plain" disabled><svg><use href="#plus"/></svg>新建</button>
       <span class="local"><i></i>本地写作台</span>
+      <div class="manage" id="manage" hidden>
+        <button id="deleteDraft" class="plain" disabled hidden>删除草稿</button>
+        <button id="unpublish" class="plain danger" disabled hidden>下架文章</button>
+      </div>
     </nav>
     <div id="feedback" role="alert" hidden></div>
     <fieldset disabled id="workspace">
@@ -43,7 +47,16 @@
         </div>
         <div class="fields">
           <label><span>网址短名</span><input id="slug" type="text" placeholder="my-first-post" autocomplete="off" spellcheck="false" aria-describedby="url"></label>
-          <label><span>分类</span><input id="category" type="text" list="categories" placeholder="选择或输入"><datalist id="categories"></datalist></label>
+          <div class="categoryField">
+            <div class="categoryCaption">
+              <label for="category">分类</label>
+              <label class="quick">按组选择<svg><use href="#down"/></svg>
+                <select id="categoryPicker" aria-label="按组选择分类"></select>
+              </label>
+            </div>
+            <input id="category" type="text" list="categories" placeholder="选择或自定义" autocomplete="off">
+            <datalist id="categories"></datalist>
+          </div>
           <label><span>标签</span><input id="tags" type="text" placeholder="多个标签用逗号分隔"></label>
           <label class="description"><span>摘要</span><input id="description" type="text" placeholder="用一句话介绍这篇文章"></label>
         </div>
@@ -76,6 +89,19 @@
       <p>确认后会把这篇文章提交到公开网站。任何人都可以查看正文和文章信息，请先检查隐私内容。</p>
       <div class="address" id="confirmUrl"></div>
       <div class="actions"><button value="cancel" autofocus>返回编辑</button><button class="primary" value="publish">确认公开发布</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDelete" aria-labelledby="deleteTitle" aria-describedby="deleteNote">
+    <form method="dialog">
+      <h2 id="deleteTitle"></h2>
+      <p id="deleteArticle"></p>
+      <p id="deleteNote"></p>
+      <div id="slugCheck" hidden>
+        <div class="address" id="deleteUrl"></div>
+        <label for="confirmSlug">输入网址短名 <code id="requiredSlug"></code> 确认下架</label>
+        <input id="confirmSlug" type="text" autocomplete="off" spellcheck="false" autocapitalize="none">
+      </div>
+      <div class="actions"><button value="cancel" autofocus>取消</button><button id="confirmAction" value="confirm" disabled>确认</button></div>
     </form>
   </dialog>
 </body>

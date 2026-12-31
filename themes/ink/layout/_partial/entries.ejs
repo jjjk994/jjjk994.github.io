@@ -1,0 +1,5 @@
+<% articles.forEach(p=>{ %>
+<article class="entry"><a href="<%= url_for(p.path) %>"><img width="160" height="104" src="/images/<%= post_art(p) %>.svg" alt="">
+<div><div class="meta"><% if(p.categories.length){ %><span><%= p.categories.first().name %></span><i></i><% } %><time datetime="<%= date_xml(p.date) %>"><%= date(p.date,'YYYY.MM.DD') %></time></div>
+<h3><%= p.title %></h3><p><%= p.description || truncate(strip_html(p.content),{length:76}) %></p></div><span class="next" aria-hidden="true">↗</span></a></article>
+<% }) %>

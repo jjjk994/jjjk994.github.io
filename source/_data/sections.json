@@ -1,0 +1,81 @@
+[
+  {
+    "name": "大学学习",
+    "slug": "college",
+    "art": "college",
+    "description": "从二进制和函数图像入手，把课堂上的概念拆成可以动手试的小问题。",
+    "children": [
+      {
+        "name": "计算机导论",
+        "slug": "intro",
+        "art": "college",
+        "description": "从一个字节出发，看看计算机如何表示数字。"
+      },
+      {
+        "name": "高等数学",
+        "slug": "calculus",
+        "art": "notes",
+        "description": "用一条移动的割线，理解极限和导数。"
+      },
+      {
+        "name": "数据结构",
+        "slug": "structures",
+        "art": "release",
+        "description": "把数据放进去，再取出来，观察顺序怎样变化。"
+      }
+    ]
+  },
+  {
+    "name": "网络安全学习",
+    "slug": "security",
+    "art": "security",
+    "description": "从浏览器和服务器的日常对话开始，学习网络原理、安全开发和隐私保护。",
+    "children": [
+      {
+        "name": "网络基础",
+        "slug": "network",
+        "art": "security",
+        "description": "浏览器收到的三个数字，能告诉我们什么？"
+      },
+      {
+        "name": "安全开发",
+        "slug": "development",
+        "art": "ai",
+        "description": "从一条读者留言开始，学习怎样安全地显示用户输入。"
+      },
+      {
+        "name": "学习笔记",
+        "slug": "notes",
+        "art": "notes",
+        "description": "先想一分钟，再翻开答案。用短问题复习容易混淆的概念。"
+      }
+    ]
+  },
+  {
+    "name": "我的项目",
+    "slug": "projects",
+    "art": "ai",
+    "description": "从一个具体的小麻烦出发，把设计选择、开发过程和验证方法记在一起。",
+    "children": [
+      {
+        "name": "邮知校园助手",
+        "slug": "youzhi",
+        "art": "letter",
+        "description": "把零散的校园公告整理成一份清单，让重要的截止时间更容易被看见。"
+      },
+      {
+        "name": "AI 编程实践",
+        "slug": "ai",
+        "art": "ai",
+        "description": "拿这本手记做例子，看看怎样和 AI 一起拆解任务、检查代码、验证结果。"
+      }
+    ]
+  },
+  {
+    "name": "生活随笔",
+    "slug": "life",
+    "art": "diary",
+    "description": "放下课本，留几行字给日常、好奇心和偶然冒出来的想法。",
+    "children": []
+  }
+]

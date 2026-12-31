@@ -1,0 +1,12 @@
+<% const {topic,group,articles}=page; const current=topic||group; %>
+<section class="inner shelf"><%- partial('_partial/heading',{heading:current,parentShelf:topic?group:null}) %>
+<% if(!topic && group.children.length){ %>
+  <div class="subjects"><% group.children.forEach((c,i)=>{ %><a href="<%= section_link(c.name) %>"><span>0<%= i+1 %></span><div><h2><%= c.name %></h2><p><%= c.description %></p></div><b>→</b></a><% }) %></div>
+<% } else if(topic){ %>
+  <div class="topic-tabs"><% group.children.forEach(c=>{ %><a href="<%= section_link(c.name) %>" <%- c.slug===topic.slug?'aria-current="page"':'' %>><%= c.name %></a><% }) %></div>
+<%- partial('_partial/'+group.slug,{topic}) %>
+<% } %>
+<% if(articles.length){ %><div class="section-head"><h2 class="hand">最新文章</h2><a class="all" href="/archives/">全部文章 →</a></div>
+<%- partial('_partial/entries',{articles}) %>
+<% } else if(!group.children.length){ %><p class="no-notes">这里还没有公开随笔。<a href="/archives/">读读其他文章 →</a></p><% } %>
+</section>

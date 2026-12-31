@@ -1,0 +1,3 @@
+<header class="titlepage"><div>
+<% if(typeof parentShelf!=='undefined' && parentShelf){ %><a class="back" href="/<%= parentShelf.slug %>/">← <%= parentShelf.name %></a><% } %>
+<h1 class="hand"><%= heading.name %></h1><% if(heading.description){ %><p><%= heading.description %></p><% } %></div><img width="160" height="104" src="/images/<%= heading.art %>.svg" alt=""></header>

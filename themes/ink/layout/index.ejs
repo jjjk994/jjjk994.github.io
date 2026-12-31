@@ -5,10 +5,14 @@
 <a class="github" href="https://github.com/jjjk994" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.25 11.25 0 0 0-3.56 21.92c.56.1.76-.25.76-.54v-2.1c-3.12.67-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.17 1.72 1.17 1 1.72 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.52-2.49-.28-5.11-1.24-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.6 10.6 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98a4.33 4.33 0 0 1 1.16 3.02c0 4.32-2.63 5.26-5.13 5.54.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .9Z"/></svg> GitHub <span>↗</span></a></div></div>
 <img class="desk" width="630" height="342" fetchpriority="high" src="/images/desk.svg" alt="一只笑眯眯的小猫在书桌前敲代码，身边有热咖啡、书本和绿植">
 </section>
-<section id="latest"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M6 4q8-1 18 0l1 24q-10-1-19 0z" fill="var(--pale)"/><path d="M10 4v23m3-18h8m-8 4h6M3 9h5m-5 7h5m-5 7h5"/><path fill="#ffdd7d" d="M20 3v13l3-3 3 2V3z"/></svg>最新文章</h2><a class="all" href="/archives/">全部文章 <span>→</span></a></div>
-<% page.posts.toArray().slice(0,6).forEach((p,i)=>{ const art = p.slug==='notifications'?'letter':p.slug==='first-release'?'release':p.slug==='hello'?'notes':['notes','letter','release'][i%3]; %>
-<article class="entry"><a href="<%= url_for(p.path) %>"><img width="160" height="104" src="/images/<%= art %>.svg" alt="">
-<div><div class="meta"><% if(p.categories.length){ %><span><%= p.categories.first().name %></span><i></i><% } %><time datetime="<%= date_xml(p.date) %>"><%= date(p.date,'YYYY.MM.DD') %></time></div>
-<h3><%= p.title %></h3><p><%= p.description || truncate(strip_html(p.content),{length:76}) %></p></div><span class="next" aria-hidden="true">↗</span></a></article>
-<% }) %>
-</section>
+<div class="home-grid">
+  <section id="latest"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M6 4q8-1 18 0l1 24q-10-1-19 0z" fill="var(--pale)"/><path d="M10 4v23m3-18h8m-8 4h6M3 9h5m-5 7h5m-5 7h5"/><path fill="#ffdd7d" d="M20 3v13l3-3 3 2V3z"/></svg>最新文章</h2><a class="all" href="/archives/">全部文章 <span>→</span></a></div>
+<%- partial('_partial/entries',{articles:page.posts.toArray().slice(0,6)}) %>
+<% if(!page.posts.length){ %><p class="no-notes">还没有公开文章。先去<a href="/college/">大学学习</a>试试小练习吧。</p><% } %>
+  </section>
+  <aside class="directory" id="directory"><div class="section-head"><h2 class="hand"><svg viewBox="0 0 32 32"><path d="M4 4h21v24H4z" fill="var(--pale)"/><path d="M8 10h12M8 16h12M8 22h8"/><path fill="#ffdd7d" d="M22 4v13l3-3 3 3V4z"/></svg>手记目录</h2></div>
+<% for(const s of shelves()){ %><div class="shelf-mini"><a href="/<%= s.slug %>/"><img src="/images/<%= s.art %>.svg" width="160" height="104" alt=""><strong><%= s.name %></strong><span>→</span></a>
+<% if(s.children.length){ %><div><% for(const c of s.children){ %><a href="<%= section_link(c.name) %>"><%= c.name %></a><% } %></div><% } %></div><% } %>
+  <div class="mini-links"><a href="/timeline/">成长时间轴</a><a href="/friends/">友情链接</a><a href="/guestbook/">留言板</a></div>
+  </aside>
+</div>

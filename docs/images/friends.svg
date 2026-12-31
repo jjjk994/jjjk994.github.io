@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#204b8d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title>两只小猫</title>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="3.8" height="4" patternTransform="rotate(34)"><path d="M1 -1v6" stroke-width=".9" opacity=".6"/></pattern><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" result="f" seed="4"/><feDisplacementMap in="SourceGraphic" in2="f" scale="1.36" xChannelSelector="R" yChannelSelector="G"/></filter><path id="star" d="M0 -9Q1 0 8 0Q1 1 0 9Q-1 1 -8 0Q-1 0 0 -9Z" fill="#ffdf80" stroke-width="1.7"/></defs>
+<g filter="url(#ink)">
+<ellipse cx="80" cy="91" rx="63" ry="5.5" fill="#c5dcf6" stroke="none"/>
+<g transform="rotate(6 45 56)">
+<path d="M13 53Q9 33 15 19Q17 15 35 33Q45 30 55 33Q72 14 74 21Q78 35 76 49C89 76 67 92 45 91C19 92 1 77 13 53Z" fill="#fffaf0"/>
+<path d="M13 53Q9 33 15 19Q17 15 35 33L38 32Q32 47 13 53ZM53 33L55 33Q72 14 74 21Q78 35 76 49Q63 48 53 33Z" fill="#82acdf"/>
+<path d="M17 44Q16 35 18 27L28 37M62 36L70 27L71 43" fill="#fff0d4" stroke-width="1.65"/>
+<path d="M40 33L43 41L44 32M48 32L50 40L52 33M12 57L21 60L11 62M11 65L20 69L12 71M78 55L70 58L79 60" fill="#295492" stroke-width="1.7"/>
+<path d="M26 57Q30 50 35 56M55 56Q60 49 65 56" stroke-width="2.7"/>
+<path d="M42 62L48 62Q45 67 42 62Z" fill="#204b8d"/>
+<path d="M45 64Q43 72 38 68M45 64Q49 71 53 67M24 66L3 62M24 71L4 73M26 76L10 83M67 65L73 63M67 70L73 71M65 75L70 78" stroke-width="1.7"/>
+<path d="M27 63L25 67M32 63L30 67M60 62L58 66M65 62L63 66" stroke="#e5a18b" stroke-width="2.1"/>
+</g>
+<g transform="rotate(-7 111 57)">
+<path d="M80 50Q77 33 83 19Q86 15 102 34Q114 32 123 35Q140 18 142 25Q145 39 143 54Q155 89 112 92C85 92 68 77 80 50Z" fill="#fffaf0"/>
+<path d="M80 50Q77 33 83 19Q86 15 102 34Q120 30 125 37Q124 52 111 53Q92 56 80 50Z" fill="#ffdf88"/>
+<path d="M85 44L86 28L96 39M129 39L138 31L139 46" fill="#ffe0ce" stroke-width="1.65"/>
+<path d="M102 36L104 43M109 35L111 42M117 35L118 40" stroke-width="1.7"/>
+<path d="M93 57L101 60L94 63" stroke-width="2.7"/>
+<ellipse cx="127" cy="60" rx="2.6" ry="3.7" fill="#204b8d" stroke-width="1.2"/>
+<path d="M109 64L115 64Q112 69 109 64Z" fill="#204b8d"/>
+<path d="M112 66C110 78 117 77 118 71" fill="#ffdf88" stroke-width="1.65"/>
+<path d="M112 66Q108 74 104 69M112 66Q116 73 120 69M90 66L84 64M89 71L83 72M91 76L86 79M135 66L156 63M135 71L155 74M133 76L150 83" stroke-width="1.7"/>
+<path d="M94 67L92 71M99 67L97 71M127 67L125 71M132 67L130 71" stroke="#e5a18b" stroke-width="2.1"/>
+</g>
+<path d="M78 9C70 0 60 10 78 19C96 10 85 0 78 9Z" fill="#ffdf80"/>
+<use href="#star" x="43" y="15"/><use href="#star" x="117" y="17"/>
+<path d="M7 23L12 27M4 34L10 35M147 25L151 19M150 33L156 31M56 10L60 14M101 13L106 8" stroke-width="1.65"/>
+</g></svg>

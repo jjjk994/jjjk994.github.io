@@ -1,0 +1,13 @@
+<section class="lab" aria-label="知识卡片">
+<% if(topic.slug==='network'){ %><h2>浏览器的三份回信</h2><p>假设你在同一个博客里打开三个地址。点一个地址，看看服务器会如何回答。</p>
+<% for(const [path,code,detail] of [['/posts/hello/','200 OK','服务器找到了文章，浏览器可以显示返回的正文。'],['/old-notes/','301 Moved Permanently','假如归档页永久搬到了 /archives/，服务器可以通过 Location 告诉浏览器新地址。'],['/lost-page/','404 Not Found','服务器没有找到这页内容。可以先检查短名，再去归档里找一找。']]){ %>
+<details><summary><code>GET <%= path %></code></summary><p><strong><%= code %></strong>　<%= detail %></p></details><% } %>
+<% } else if(topic.slug==='development'){ %><h2>让留言保留原样</h2><p>读者想讨论 HTML，写下了 <code>&lt;b&gt;你好&lt;/b&gt;</code>。怎么让页面把尖括号也显示出来？</p>
+<div class="prose"><pre><code class="language-js"><span class="hljs-keyword">const</span> note = document.createElement(<span class="hljs-string">'p'</span>);
+note.textContent = message;
+list.append(note);</code></pre></div>
+<p>用 <code>textContent</code> 把留言写成文本，浏览器便会显示原来的字符。这本手记的留言板也采用了这个办法。</p>
+<label class="demo-label" for="plain-input">改一改下方的文字，看看显示效果</label><input id="plain-input" maxlength="160" value="&lt;b&gt;你好&lt;/b&gt;"><output id="plain-output" for="plain-input">&lt;b&gt;你好&lt;/b&gt;</output>
+<% } else { %><h2>三道课后自测</h2><p>先在心里回答，再展开核对。</p>
+<% for(const [question,answer] of [['浏览器地址栏显示 HTTPS，网页上的内容就都可信吗？','HTTPS 能保护传输过程，并帮助确认你连接的是地址栏里的站点。网页写了什么、有没有事实依据，仍然需要自己判断。'],['登录和权限检查解决的是同一个问题吗？','登录确认你是谁。权限检查决定你能做什么。比如，读者可以登录留言，只有维护者才能发布文章。'],['准备发一张报错截图，先检查哪里？','检查地址栏、账号、通知、文件路径和可能出现的密钥。裁掉无关区域后，再打开导出的图片检查一遍。']]){ %>
+<details><summary><%= question %></summary><p><%= answer %></p></details><% } %><% } %></section>

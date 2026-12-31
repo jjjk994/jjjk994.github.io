@@ -1,0 +1,3 @@
+<section class="inner friends"><%- partial('_partial/heading',{heading:{name:'友情链接',art:'friends',description:'分享一些值得慢慢读的个人博客。'}}) %>
+<% for(const friend of site.data.friends){ %><article class="friend"><div><h2><a href="<%= friend.url %>"><%= friend.name %> ↗</a></h2><p><%= friend.description %></p><a class="all" href="<%= friend.recommend %>">推荐阅读 · <%= friend.article %> ↗</a></div></article><% } %>
+<div class="invite"><h2>交换友链</h2><p>欢迎在<a href="/guestbook/">留言板</a>留下站名、公开网址和一句简介。</p></div></section>

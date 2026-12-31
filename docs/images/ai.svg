@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#204b8d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title>机器人和代码符号</title>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="3.8" height="4" patternTransform="rotate(34)"><path d="M1 -1v6" stroke-width=".9" opacity=".6"/></pattern><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" result="f" seed="19"/><feDisplacementMap in="SourceGraphic" in2="f" scale="1.36" xChannelSelector="R" yChannelSelector="G"/></filter><path id="star" d="M0 -9Q1 0 8 0Q1 1 0 9Q-1 1 -8 0Q-1 0 0 -9Z" fill="#ffdf80" stroke-width="1.7"/></defs>
+<g filter="url(#ink)">
+<ellipse cx="80" cy="93" rx="53" ry="5" fill="#c5dcf6" stroke="none"/>
+<path d="M55 81Q38 93 27 75L34 71Q43 81 54 71ZM102 72Q118 78 123 66L131 68Q125 87 103 84Z" fill="#87b3e3"/>
+<path d="M36 73Q36 65 29 63L28 69L22 70L19 64Q11 73 21 78Q31 82 36 73ZM122 69Q114 65 121 55L126 61L132 59L132 52Q143 55 138 66Q135 73 122 69Z" fill="#d9eafa"/>
+<path d="M34 78L38 74M41 82L44 76M118 73L121 79M112 74L113 81" stroke-width="1.6"/>
+<path d="M64 64L96 64L96 77L65 76Z" fill="#86afe0"/>
+<path d="M57 73Q79 71 102 73Q108 74 109 89Q108 95 101 94L57 95Q50 95 51 88Q52 75 57 73Z" fill="#fffdf6"/>
+<path d="M54 84Q85 95 107 84L107 92L53 93Z" fill="url(#h)" stroke="none"/>
+<path d="M80 81C76 76 68 81 80 89C93 80 84 76 80 81Z" fill="#ffdc78" stroke-width="1.7"/>
+<path d="M60 81L66 81M94 80L99 80M94 84L99 84" stroke-width="1.65"/>
+<g transform="rotate(-5 79 45)">
+<path d="M80 24L78 11"/><circle cx="78" cy="10" r="5.4" fill="#ffdf80"/>
+<path d="M44 34C27 29 28 57 37 57L44 57ZM114 32C129 29 129 54 123 56L115 57Z" fill="#73a1d7"/>
+<path d="M54 21Q76 18 103 21Q114 22 117 32Q120 45 117 57Q115 67 104 68Q77 71 54 68Q41 67 40 55Q38 44 40 34Q42 22 54 21Z" fill="#fffdf6"/>
+<path d="M42 52Q48 66 66 64Q103 66 116 56Q114 68 100 67Q77 70 54 67Q43 66 42 52Z" fill="url(#h)" stroke="none"/>
+<path d="M58 29Q81 27 99 30Q109 31 109 44Q110 58 99 59Q77 61 57 59Q48 58 48 44Q48 31 58 29Z" fill="#c4def7"/>
+<g fill="#204b8d"><ellipse cx="63" cy="42" rx="2.1" ry="4.2"/><ellipse cx="94" cy="42" rx="2.1" ry="4.2"/></g>
+<path d="M73 46Q78 54 84 46"/><path d="M56 49L61 49M96 49L101 49" stroke="#e5a18b" stroke-width="2.8"/>
+<path d="M51 37L57 32M54 39L61 32" stroke="#fffdf6" stroke-width="1.8"/>
+</g>
+<path d="M17 29L6 38L16 47M29 26L23 48M136 27L148 35L138 44" stroke-width="2.65"/>
+<use href="#star" x="121" y="12"/><use href="#star" x="23" y="12"/><use href="#star" x="143" y="83"/>
+<path d="M47 10L51 15M55 6L57 12M145 13V21M141 17H149M10 51V59M6 55H14" stroke-width="1.6"/>
+</g></svg>

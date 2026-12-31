@@ -1,0 +1,25 @@
+<%
+const issues = 'https://github.com/jjjk994/jjjk994.github.io/issues';
+const thread = article ? '[手记] ' + article.slug : '[留言板]';
+const subject = article ? thread + ' · ' + article.title : thread + ' ';
+const lead = article ? '关于《' + article.title + '》 ' + article.permalink : '';
+const compose = issues + '/new?title=' + encodeURIComponent(subject) +
+  (lead ? '&body=' + encodeURIComponent(lead + '\n\n') : '');
+const browse = issues + '?q=' + encodeURIComponent('is:issue in:title "' + thread + '"');
+%>
+<link rel="stylesheet" href="/discussion.css">
+<section class="comments discussion" data-thread="<%= thread %>" data-lead="<%= lead %>" aria-label="<%= article ? '文章留言' : '读者留言' %>">
+<% if (article) { %><h2 class="hand">留言</h2><% } %>
+  <p class="discussion-intro"><%= article ? '对这篇手记有想法，欢迎一起讨论。' : '想打个招呼、分享近况，或聊聊这个小站？欢迎在这里留几句话。' %></p>
+  <div class="discussion-tools">
+    <button type="button" data-load-discussion hidden>加载留言</button>
+    <a data-write-discussion href="<%= compose %>" target="_blank" rel="noopener noreferrer">写留言 ↗</a>
+    <a data-open-discussion href="<%= browse %>" target="_blank" rel="noopener noreferrer">在 GitHub 查看 ↗</a>
+  </div>
+  <p class="discussion-tip">点击加载后才会从 GitHub 读取公开留言。发言或回复需登录 GitHub，请保留预填的标题前缀，勿填写个人隐私。</p>
+  <noscript>可以通过上面的链接前往 GitHub 查看留言。</noscript>
+  <p data-discussion-status role="status"></p>
+  <div data-discussion-list></div>
+  <button type="button" data-more-issues hidden>加载更多留言</button>
+</section>
+<script src="/discussion.js" defer></script>

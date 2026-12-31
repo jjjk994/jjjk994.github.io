@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#204b8d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title>盾牌和挂锁</title>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="3.8" height="4" patternTransform="rotate(34)"><path d="M1 -1v6" stroke-width=".9" opacity=".6"/></pattern><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" result="f" seed="5"/><feDisplacementMap in="SourceGraphic" in2="f" scale="1.36" xChannelSelector="R" yChannelSelector="G"/></filter><path id="star" d="M0 -9Q1 0 8 0Q1 1 0 9Q-1 1 -8 0Q-1 0 0 -9Z" fill="#ffdf80" stroke-width="1.7"/></defs>
+<g filter="url(#ink)">
+<ellipse cx="80" cy="93" rx="61" ry="5" fill="#c5dcf6" stroke="none"/>
+<g transform="rotate(-6 64 53)">
+<path d="M65 6Q82 19 108 22C109 58 96 82 65 95C33 80 22 60 22 22Q45 21 65 6Z" fill="#8fb8e7"/>
+<path d="M65 14Q81 25 101 28C100 57 91 75 65 87Q30 69 29 28Q49 25 65 14Z" fill="#fffdf6"/>
+<path d="M65 16Q81 27 99 29C98 56 89 74 65 85Z" fill="#d7e8fa" stroke="none"/>
+<path d="M33 48Q40 71 65 85Q89 74 96 49Q84 70 65 77Q45 70 33 48Z" fill="url(#h)" stroke="none"/>
+<path d="M43 48L50 41L60 51L80 30L88 37L60 66Z" fill="#719fd7" stroke-width="2.5"/>
+<path d="M49 48L60 59L81 37" stroke="#dcecff" stroke-width="1.7"/>
+<path d="M36 37L41 32M38 43L49 31" stroke-width="1.55"/>
+</g>
+<g transform="rotate(8 116 71)">
+<path d="M100 63L100 52C100 29 132 28 132 52L132 64L125 64L125 52C125 38 107 39 107 52L107 64Z" fill="#fffdf6"/>
+<path d="M104 50Q104 44 110 41M128 49L129 56" stroke="#91b6e0" stroke-width="1.65"/>
+<path d="M97 59Q116 58 135 59Q140 59 140 64L139 86Q139 91 134 91L98 92Q93 92 93 87L92 65Q92 59 97 59Z" fill="#ffe394"/>
+<path d="M94 83Q111 90 135 83L136 60Q139 62 139 65L138 87Q138 90 133 90L98 91Q94 91 94 87Z" fill="url(#h)" stroke="none"/>
+<path d="M113 76C107 70 114 64 119 68Q123 72 118 76L120 83L112 83Z" fill="#204b8d" stroke-width="1.65"/>
+<path d="M99 68L99 64L108 64" stroke="#fffdf6" stroke-width="2.6"/>
+</g>
+<use href="#star" x="126" y="17"/><use href="#star" x="19" y="70"/>
+<path d="M10 42L17 45M14 34L18 38M12 53L18 52M136 31L141 25M141 38L150 36M145 47L151 49M13 12V20M9 16H17" stroke-width="1.7"/>
+</g></svg>

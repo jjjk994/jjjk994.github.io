@@ -1,0 +1,64 @@
+<% if (['intro', 'calculus', 'structures'].includes(topic.slug)) { %>
+<link rel="stylesheet" href="/college.css">
+<section class="practice" data-topic="<%= topic.slug %>" aria-labelledby="practice-title">
+<% if (topic.slug === 'intro') { %>
+  <h2 id="practice-title">8 位无符号整数</h2>
+  <p>点击数位，在 0 和 1 之间切换。把每个 1 下方的数相加，就得到十进制值。也可以直接输入 0 到 255 的整数。</p>
+  <div class="bit-grid" role="group" aria-label="二进制数位，从高位到低位">
+<% for (const weight of [128, 64, 32, 16, 8, 4, 2, 1]) { %>
+    <button type="button" data-weight="<%= weight %>" aria-pressed="<%= !!(42 & weight) %>" aria-label="位权 <%= weight %>">
+      <b><%= (42 & weight) ? 1 : 0 %></b><small><%= weight %></small>
+    </button>
+<% } %>
+  </div>
+  <div class="practice-tools">
+    <label>十进制 <input type="number" inputmode="numeric" min="0" max="255" step="1" value="42" required aria-label="十进制整数，0 至 255"></label>
+    <button type="button" data-clear>清零</button>
+    <output aria-live="polite">32 + 8 + 2 = 42</output>
+  </div>
+<% } else if (topic.slug === 'calculus') { %>
+  <h2 id="practice-title">从割线到切线</h2>
+  <p>在 <%- formula('y=x^2') %> 上固定一点 <%- formula('P(1,1)') %>。拖动滑块，让 <%- formula('Q(1+h,(1+h)^2)') %> 从两侧靠近 P。</p>
+  <div class="slope-lab">
+    <svg class="slope-plot" viewBox="0 0 360 248" role="img" aria-labelledby="slope-title slope-description">
+      <title id="slope-title">抛物线上的割线与切线</title>
+      <desc id="slope-description">P 为 (1, 1)，Q 为 (2, 4)，割线斜率为 3，切线斜率为 2。</desc>
+      <path class="plot-grid" d="M204 10V216M312 10V216M16 24H340M16 72H340M16 120H340M16 168H340"/>
+      <path class="plot-axes" d="M16 216H347M341 212L347 216L341 220M96 231V8M92 14L96 8L100 14"/>
+      <g text-anchor="middle"><text x="84" y="235">0</text><text x="204" y="235">1</text><text x="312" y="235">2</text><text x="347" y="235">x</text><text x="80" y="16">y</text></g>
+      <g text-anchor="end"><text x="86" y="173">1</text><text x="86" y="125">2</text><text x="86" y="77">3</text><text x="86" y="29">4</text></g>
+      <path class="plot-curve" d="M15 189Q168.9 291.6 322.8 4.32"/>
+      <text class="curve-name" x="157" y="115">y = x²</text>
+      <path class="plot-tangent" d="M150 216L339 48"/>
+      <line class="plot-secant" x1="168" y1="216" x2="321" y2="12"/>
+      <circle class="plot-point" cx="204" cy="168" r="5"/><text x="214" y="188">P</text>
+      <g class="plot-q" transform="translate(312 24)"><circle class="plot-point" r="5"/><text x="-17" y="-7">Q</text></g>
+    </svg>
+    <div class="slope-controls">
+      <div class="slope-key"><span>割线 PQ</span><span>过 P 的切线</span></div>
+<%- formula('\\frac{(1+h)^2-1}{h}=2+h \\quad (h\\ne0)', true) %>
+      <label for="slope-h">横坐标之差 <b>h = <span data-h>1</span></b></label>
+      <input id="slope-h" type="range" min="-1" max="1" step="0.01" value="1">
+      <div class="slope-ticks" aria-hidden="true"><span>−1</span><span>0</span><span>1</span></div>
+      <output for="slope-h" aria-live="polite">割线斜率 = 3</output>
+      <p>当 h 趋近于 0 时，割线斜率趋近于 <%- formula("f'(1)=2") %>。</p>
+    </div>
+  </div>
+<% } else { %>
+  <h2 id="practice-title">队列的先进先出</h2>
+  <p>新号码从队尾加入，最早排队的号码从队首离开。试试先入队，再连续出队两次。</p>
+  <div class="queue-ends"><span>← 队首</span><span>队尾 ←</span></div>
+  <ol class="queue-slots" aria-label="从队首到队尾，共六个位置">
+<% for (let i = 1; i <= 6; i++) { %><li<%- i > 3 ? ' aria-hidden="true"' : '' %>><%= i <= 3 ? i : '' %></li><% } %>
+  </ol>
+  <div class="practice-tools">
+    <button type="button" data-enqueue>入队 4</button>
+    <button type="button" data-dequeue>出队 1</button>
+    <button type="button" data-reset>重置</button>
+    <output aria-live="polite">下一位出队的是 1 号。</output>
+  </div>
+<% } %>
+  <noscript>请启用 JavaScript 来操作这个练习。</noscript>
+</section>
+<script src="/college.js" defer></script>
+<% } %>

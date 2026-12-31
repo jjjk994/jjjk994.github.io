@@ -35,7 +35,7 @@ function search() {
     const info = document.createElement('span');
     link.href = p.path;
     name.textContent = p.title;
-    info.textContent = p.description || p.text.slice(0,80);
+    info.textContent = (p.shelf ? '栏目 · ' : '')+(p.description || p.text.slice(0,80));
     link.append(name,info);
     return link;
   }));
@@ -49,6 +49,10 @@ async function openFinder() {
       const response = await fetch('/search.json');
       if (!response.ok) throw Error();
       allPosts = await response.json();
+      try {
+        const extra=await fetch('/sections.json');
+        if(extra.ok) allPosts.push(...await extra.json());
+      } catch { /* The articles are still searchable offline. */ }
     } catch { inform('文章索引暂时不可用，请稍后重新打开搜索。'); return; }
   }
   search();
@@ -62,7 +66,7 @@ field.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if (!finder.open && e.key==='/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing) {
+  if (!finder.open && e.key==='/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing && !e.target.closest('input,textarea,[contenteditable]')) {
     e.preventDefault(); openFinder();
   }
 });
@@ -99,3 +103,50 @@ if (toc.length) {
   window.addEventListener('scroll',activeHeading,{passive:true});
   activeHeading();
 }
+
+const nav=document.getElementById('site-nav');
+const toggleNav=document.getElementById('toggle-nav');
+const switches=[...nav.querySelectorAll('.expand')];
+const hoverNav=matchMedia('(min-width:1141px) and (hover:hover)');
+let hovered=null;
+function showGroup(button,byHover=false){
+  hovered=byHover?button:null;
+  switches.forEach(b=>b.setAttribute('aria-expanded',String(b===button)));
+}
+const closeGroups=()=>showGroup(null);
+const setMenu=open=>{
+  toggleNav.setAttribute('aria-expanded',String(open));
+  toggleNav.setAttribute('aria-label',open?'收起导航':'展开导航');
+  nav.classList.toggle('opened',open);
+  if(!open)closeGroups();
+};
+toggleNav.onclick=()=>setMenu(!nav.classList.contains('opened'));
+hoverNav.addEventListener('change',()=>setMenu(false));
+for(const button of switches){
+  const group=button.closest('.nav-group');
+  group.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse'&&hoverNav.matches&&button.getAttribute('aria-expanded')!=='true'){
+      showGroup(button,true);
+    }
+  });
+  group.addEventListener('pointerleave',()=>{
+    if(hovered===button&&!group.contains(document.activeElement))closeGroups();
+  });
+  button.onclick=()=>{
+    const open=hovered===button||button.getAttribute('aria-expanded')!=='true';
+    showGroup(open?button:null);
+  };
+}
+document.addEventListener('click',e=>{
+  if(!nav.contains(e.target)&&!toggleNav.contains(e.target))setMenu(false);
+  if(e.target.closest('#site-nav a'))setMenu(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||finder.open)return;
+  const expanded=switches.find(b=>b.getAttribute('aria-expanded')==='true');
+  if(expanded){closeGroups();expanded.focus();}
+  else if(nav.classList.contains('opened')){setMenu(false);toggleNav.focus();}
+});
+nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))closeGroups()});
+const plain=document.getElementById('plain-input');
+if(plain)plain.oninput=()=>{document.getElementById('plain-output').textContent=plain.value};

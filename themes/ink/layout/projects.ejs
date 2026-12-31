@@ -1,3 +1,5 @@
-<section class="inner projects"><h1 class="hand">我的项目</h1>
-<article><img src="/images/letter.svg" alt="" width="160" height="104"><div><h2>校园通知提醒</h2><p>一个手机提醒工具的设计笔记。从公告第一次同步开始，想清楚哪些消息收进列表就够了，哪些值得在截止前提醒。</p><a href="/posts/notifications/">读开发手记 →</a></div></article>
-<article><img src="/images/notes.svg" alt="" width="160" height="104"><div><h2>希忘的手记</h2><p>你正在看的这个博客。用 Hexo 把 Markdown 变成网页，再交给 GitHub Pages 发布。配套的本地写作台可以保存草稿、实时预览和发布文章。</p><a href="https://github.com/jjjk994/jjjk994.github.io">查看 GitHub 源码 ↗</a></div></article></section>
+<% const shelf=shelves().find(g=>g.slug==='projects'); %>
+<section class="inner project-page"><%- partial('_partial/heading',{heading:shelf}) %>
+<div class="subjects"><% shelf.children.forEach(c=>{ %><a href="<%= section_link(c.name) %>"><img src="/images/<%= c.art %>.svg" alt="" width="160" height="104"><div><h2><%= c.name %></h2><p><%= c.description %></p></div><b>→</b></a><% }) %></div>
+<div class="section-head"><h2>GitHub 公开项目</h2><a class="all" href="https://github.com/jjjk994?tab=repositories">全部仓库 ↗</a></div>
+<div class="repos"><% for(const [id,name,lang,description] of site.data.repos){ %><a href="https://github.com/jjjk994/<%= id %>"><h3><%= name %> <span>↗</span></h3><p><%= description %></p><small><i></i><%= lang %> · <%= id %></small></a><% } %></div></section>

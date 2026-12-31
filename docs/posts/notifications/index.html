@@ -16,6 +16,7 @@
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="/type/pen.css">
 <link rel="stylesheet" href="/ink.css">
+<link rel="stylesheet" href="/journal.css">
 
 <script src="/ink.js" defer></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -23,14 +24,67 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap bar">
 <a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
-<nav aria-label="网站导航"><a href="/" >首页</a><a href="/archives/" >归档</a><a href="/projects/" >项目</a><a href="/about/" >关于</a></nav>
+<nav id="site-nav" aria-label="网站导航">
+
+  <div class="nav-group">
+    <a href="/" >首页</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/college/" >大学学习</a>
+
+    <button class="expand" aria-label="大学学习子栏目" aria-controls="sub-college" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-college"><a href="/college/intro/">计算机导论</a><a href="/college/calculus/">高等数学</a><a href="/college/structures/">数据结构</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/security/" >网络安全学习</a>
+
+    <button class="expand" aria-label="网络安全学习子栏目" aria-controls="sub-security" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-security"><a href="/security/network/">网络基础</a><a href="/security/development/">安全开发</a><a href="/security/notes/">学习笔记</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/projects/" aria-current="page">我的项目</a>
+
+    <button class="expand" aria-label="我的项目子栏目" aria-controls="sub-projects" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="subnav" id="sub-projects"><a href="/projects/youzhi/">邮知校园助手</a><a href="/projects/ai/">AI 编程实践</a></div>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/life/" >生活随笔</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/timeline/" >成长时间轴</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/friends/" >友情链接</a>
+
+  </div>
+
+  <div class="nav-group">
+    <a href="/about/" >关于我</a>
+
+  </div>
+
+<div class="nav-extra"><a href="/archives/">全部文章</a><a href="/guestbook/">留言板</a></div>
+</nav>
 <div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+<button id="toggle-nav" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
 <main id="main" class="wrap">
 <div class="post-layout"><article class="post"><a class="back" href="/archives/">← 全部文章</a>
 <h1>校园通知，什么时候值得响一声？</h1>
-<div class="meta"><a href="/categories/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/">项目开发</a><i></i><time datetime="2026-12-31T00:48:00.000Z">2026.12.31</time><i></i><span class="time">约 2 分钟读完</span></div>
+<div class="meta"><a href="/projects/youzhi/">邮知校园助手</a><i></i><time datetime="2026-12-31T00:48:00.000Z">2026.12.31</time><i></i><span class="time">约 2 分钟读完</span></div>
 <div class="prose"><p>假设你刚装好一款校园通知应用，手机就连响了十九次。点开第一条，报名已经结束。第二条是上学期的安排。到了第三条，你大概已经在找关闭通知的按钮了。</p>
 <p>拿这十九篇假想的公告做个小实验。假如它们分散在三个栏目，其中一个栏目偏偏要到明天才能打开，怎样才能把新消息和旧消息分清？</p>
 <h2 id="part-6">先把旧消息安静地收好</h2>
@@ -46,10 +100,26 @@
 </div>
 <div class="tags"><a href="/tags/Android/"># Android</a><a href="/tags/%E6%8F%90%E9%86%92%E8%AE%BE%E8%AE%A1/"># 提醒设计</a><a href="/tags/%E6%A0%A1%E5%9B%AD%E9%80%9A%E7%9F%A5/"># 校园通知</a></div>
 <div class="neighbors"><a href="/posts/first-release/"><small>较早一篇 →</small>第一次发版，Git 标签该打在哪里？</a></div>
-<section class="comments"><h2 class="hand">留言</h2><p>欢迎到 GitHub Issues 一起讨论这篇文章。留言会公开显示，请勿填写个人隐私。</p>
-<a href="https://github.com/jjjk994/jjjk994.github.io/issues/new?title=%5B%E6%89%8B%E8%AE%B0%5D%20notifications%20%C2%B7%20%E6%A0%A1%E5%9B%AD%E9%80%9A%E7%9F%A5%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E5%93%8D%E4%B8%80%E5%A3%B0%EF%BC%9F&amp;body=%E5%85%B3%E4%BA%8E%E3%80%8A%E6%A0%A1%E5%9B%AD%E9%80%9A%E7%9F%A5%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E5%93%8D%E4%B8%80%E5%A3%B0%EF%BC%9F%E3%80%8B%20https%3A%2F%2Fjjjk994.github.io%2Fposts%2Fnotifications%2F%0A%0A" target="_blank" rel="noopener">写留言 ↗</a><a href="https://github.com/jjjk994/jjjk994.github.io/issues?q=is%3Aissue%20in%3Atitle%20%22%5B%E6%89%8B%E8%AE%B0%5D%20notifications%22" target="_blank" rel="noopener">查看讨论 ↗</a></section>
+
+<link rel="stylesheet" href="/discussion.css">
+<section class="comments discussion" data-thread="[手记] notifications" data-lead="关于《校园通知，什么时候值得响一声？》 https://jjjk994.github.io/posts/notifications/" aria-label="文章留言">
+<h2 class="hand">留言</h2>
+  <p class="discussion-intro">对这篇手记有想法，欢迎一起讨论。</p>
+  <div class="discussion-tools">
+    <button type="button" data-load-discussion hidden>加载留言</button>
+    <a data-write-discussion href="https://github.com/jjjk994/jjjk994.github.io/issues/new?title=%5B%E6%89%8B%E8%AE%B0%5D%20notifications%20%C2%B7%20%E6%A0%A1%E5%9B%AD%E9%80%9A%E7%9F%A5%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E5%93%8D%E4%B8%80%E5%A3%B0%EF%BC%9F&amp;body=%E5%85%B3%E4%BA%8E%E3%80%8A%E6%A0%A1%E5%9B%AD%E9%80%9A%E7%9F%A5%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E5%93%8D%E4%B8%80%E5%A3%B0%EF%BC%9F%E3%80%8B%20https%3A%2F%2Fjjjk994.github.io%2Fposts%2Fnotifications%2F%0A%0A" target="_blank" rel="noopener noreferrer">写留言 ↗</a>
+    <a data-open-discussion href="https://github.com/jjjk994/jjjk994.github.io/issues?q=is%3Aissue%20in%3Atitle%20%22%5B%E6%89%8B%E8%AE%B0%5D%20notifications%22" target="_blank" rel="noopener noreferrer">在 GitHub 查看 ↗</a>
+  </div>
+  <p class="discussion-tip">点击加载后才会从 GitHub 读取公开留言。发言或回复需登录 GitHub，请保留预填的标题前缀，勿填写个人隐私。</p>
+  <noscript>可以通过上面的链接前往 GitHub 查看留言。</noscript>
+  <p data-discussion-status role="status"></p>
+  <div data-discussion-list></div>
+  <button type="button" data-more-issues hidden>加载更多留言</button>
+</section>
+<script src="/discussion.js" defer></script>
+
 </article><aside class="outline"><strong>文章目录</strong><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#part-6"><span class="toc-text">先把旧消息安静地收好</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-18"><span class="toc-text">一篇公告里，哪天最要紧</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-27"><span class="toc-text">不妨给通知留个退路</span></a></li></ol></aside></div>
 </main>
-<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/archives/">归档</a><a href="/guestbook/">留言板</a><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
 <dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
 </body></html>

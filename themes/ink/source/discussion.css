@@ -1,0 +1,29 @@
+.discussion {clear:both; overflow-wrap:anywhere; color:var(--body)}
+.discussion [hidden], .discussion [role=status]:empty {display:none}
+.discussion h2, .discussion strong {color:var(--ink)}
+.discussion p.discussion-intro {margin:8px 0 16px; font-size:16px; color:var(--body)}
+.discussion .discussion-tools, .discussion .discussion-byline {display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px}
+.discussion a {display:inline-block; margin:0; font-weight:550; color:var(--link); font-size:15px}
+.discussion button {padding:6px 16px; min-height:40px; border:1px solid var(--rule); border-radius:8px; background:var(--tint); color:var(--link); font-size:15px; font-weight:550}
+.discussion button[data-load-discussion] {background:var(--blue); color:var(--paper)}
+.discussion button:disabled {opacity:.68; cursor:wait}
+.discussion button:hover:enabled {box-shadow:0 2px var(--blue); border-color:var(--blue)}
+.discussion p.discussion-tip, .discussion noscript {color:var(--quiet); font-size:13px; margin:14px 0 0; line-height:1.8}
+.discussion [role=status] {margin:16px 0 0; color:var(--quiet); font-size:14px}
+.discussion-thread {margin-top:20px; padding:20px 0 0; border-top:1px dashed var(--rule)}
+.discussion .discussion-byline {gap:4px 12px; font-size:14px; color:var(--quiet)}
+.discussion .discussion-byline strong {min-width:0; font-size:16px; unicode-bidi:isolate}
+.discussion .discussion-byline a {margin-left:auto; font-size:14px}
+.discussion .discussion-subject {margin:10px 0 0; font-size:17px; color:var(--ink)}
+.discussion .discussion-body {margin:8px 0 0; color:var(--body); line-height:1.85; font-size:16px; white-space:pre-wrap; tab-size:2; unicode-bidi:plaintext}
+.discussion-replies {margin:14px 0 0 10px; padding-left:18px; border-left:2px solid var(--pale)}
+.discussion-reply + .discussion-reply {margin-top:14px}
+.discussion-reply .discussion-body {margin-top:4px; font-size:15px}
+.discussion [data-more-issues], .discussion [data-more-replies] {margin-top:18px}
+@media (max-width:520px) {
+  .discussion .discussion-tools {gap:8px 14px}
+  .discussion .discussion-tools :is(button,a) {font-size:14px}
+  .discussion .discussion-tools button {padding-inline:12px}
+  .discussion .discussion-tools a {padding-block:6px}
+  .discussion-replies {margin-left:0; padding-left:12px}
+}

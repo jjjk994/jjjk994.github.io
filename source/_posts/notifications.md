@@ -2,7 +2,7 @@
 slug: "notifications"
 title: "校园通知，什么时候值得响一声？"
 date: "2026-12-31 08:48:00"
-categories: ["项目开发"]
+categories: ["邮知校园助手"]
 tags: ["提醒设计","Android","校园通知"]
 description: "第一次同步读到十几篇公告，应该提醒几次？试着给校园通知做减法，把真正要紧的日期留下来。"
 ---
