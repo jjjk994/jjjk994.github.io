@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>写作台 · 希忘的手记</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M3 21l3-10 9-3 2-2 3 3-2 2-3 9-12 1ZM3 21l7-6M14 7l4 4M16 5l2-2 4 4-2 2"/><circle cx="11.5" cy="13.5" r="1.7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 16V3M6 9l6-6 6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v10H3zM3 11h18"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M14 5l5 5m-2-7 4 4L8 20l-5 1 1-5Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand"><span class="seal"><svg><use href="#pen"/></svg></span><strong>希忘的手记</strong><span class="desk">写作台</span></div>
+    <div class="actions">
+      <span role="status" id="status">连接中…</span>
+      <button id="save" disabled title="保存到本机（Ctrl + S）">保存草稿</button>
+      <button id="publish" class="primary" disabled><svg><use href="#send"/></svg>发布文章</button>
+    </div>
+  </header>
+  <main>
+    <nav class="library" aria-label="文章管理">
+      <label class="picker"><svg><use href="#open"/></svg><select id="posts" aria-label="打开文章" disabled><option>打开文章</option></select><svg><use href="#down"/></svg></label>
+      <button id="create" class="plain" disabled><svg><use href="#plus"/></svg>新建</button>
+      <span class="local"><i></i>本地写作台</span>
+    </nav>
+    <div id="feedback" role="alert" hidden></div>
+    <fieldset disabled id="workspace">
+      <legend class="sr">撰写文章</legend>
+      <div class="meta">
+        <div class="headline">
+          <input id="title" type="text" placeholder="写下文章标题" aria-label="文章标题" autocomplete="off">
+          <span id="kind">新文章</span>
+        </div>
+        <div class="fields">
+          <label><span>网址短名</span><input id="slug" type="text" placeholder="my-first-post" autocomplete="off" spellcheck="false" aria-describedby="url"></label>
+          <label><span>分类</span><input id="category" type="text" list="categories" placeholder="选择或输入"><datalist id="categories"></datalist></label>
+          <label><span>标签</span><input id="tags" type="text" placeholder="多个标签用逗号分隔"></label>
+          <label class="description"><span>摘要</span><input id="description" type="text" placeholder="用一句话介绍这篇文章"></label>
+        </div>
+        <div id="url"></div>
+      </div>
+      <div class="switcher" aria-label="切换视图">
+        <button id="showEditor" aria-pressed="true">撰写</button><button id="showPreview" aria-pressed="false">预览</button>
+      </div>
+      <div class="spread" id="spread">
+        <section class="editor">
+          <div class="bar">
+            <span class="barTitle"><svg><use href="#edit"/></svg>Markdown</span>
+            <div id="tools" role="group" aria-label="插入 Markdown"></div>
+          </div>
+          <textarea id="body" aria-label="Markdown 正文" placeholder="从这里开始写，支持 Markdown 排版…" spellcheck="false"></textarea>
+          <div class="foot"><span id="count">0 字</span><span><kbd>Ctrl</kbd> + <kbd>S</kbd> 保存草稿</span></div>
+        </section>
+        <section class="preview">
+          <div class="bar"><span class="barTitle"><svg><use href="#eye"/></svg>即时预览</span><span id="previewStatus" aria-live="polite"></span></div>
+          <iframe title="文章排版预览" id="preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        </section>
+      </div>
+    </fieldset>
+  </main>
+  <dialog id="confirmPublish" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <div class="seal"><svg><use href="#send"/></svg></div>
+      <h2 id="confirmTitle">确认公开发布？</h2>
+      <p id="articleTitle"></p>
+      <p>确认后会把这篇文章提交到公开网站。任何人都可以查看正文和文章信息，请先检查隐私内容。</p>
+      <div class="address" id="confirmUrl"></div>
+      <div class="actions"><button value="cancel" autofocus>返回编辑</button><button class="primary" value="publish">确认公开发布</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+db.json
+.drafts/
+.env*
+*.log
+*.tmp
+.DS_Store
+*.pem
+*.key
+*.p12
+*.apk
+*.zip
+.vscode/
+.idea/
+

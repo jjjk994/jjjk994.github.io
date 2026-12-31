@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>从 Markdown 到一篇博客 · 希忘的手记</title>
+<meta name="description" content="打开第一篇文章的源文件，从开头的几行信息写到正文，再到本地预览。顺手记下标题、摘要和网址各自适合承担什么工作。">
+<meta name="author" content="jjjk994">
+<meta property="og:title" content="从 Markdown 到一篇博客 · 希忘的手记">
+<meta property="og:description" content="打开第一篇文章的源文件，从开头的几行信息写到正文，再到本地预览。顺手记下标题、摘要和网址各自适合承担什么工作。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://jjjk994.github.io/posts/hello/">
+<link rel="alternate" type="application/atom+xml" title="希忘的手记" href="/atom.xml">
+<link rel="icon" type="image/svg+xml" href="/images/pen.svg">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('ink-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/type/pen.css">
+<link rel="stylesheet" href="/ink.css">
+
+<script src="/ink.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap bar">
+<a class="brand hand" href="/"><img src="/images/pen.svg" width="40" height="40" alt=""><span>希忘的手记</span></a>
+<nav aria-label="网站导航"><a href="/" >首页</a><a href="/archives/" >归档</a><a href="/projects/" >项目</a><a href="/about/" >关于</a></nav>
+<div class="actions"><button id="search" title="搜索文章（/）" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div>
+</div></header>
+<main id="main" class="wrap">
+<div class="post-layout"><article class="post"><a class="back" href="/archives/">← 全部文章</a>
+<h1>从 Markdown 到一篇博客</h1>
+<div class="meta"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a><i></i><time datetime="2026-12-31T00:16:00.000Z">2026.12.31</time><i></i><span class="time">约 2 分钟读完</span></div>
+<div class="prose"><p>这篇文章在文件夹里叫 <code>hello.md</code>。打开它，第一行是三个短横线。要一直往下翻到第二排短横线，才会碰到你现在读到的这句话。</p>
+<p>源文件和网页之间隔着什么？拿这篇博客本身做个例子，刚好能讲清楚。</p>
+<h2 id="part-6">藏在正文前面的几行字</h2>
+<p>文件开头那段信息叫 Front Matter。Hexo 读完它，就知道这篇文章叫什么，放在哪个分类里，和其他文章按什么时间排列。抽出其中几行，是这样的：</p>
+<pre><code class="language-yaml"><span class="hljs-meta">---</span>
+<span class="hljs-attr">title:</span> <span class="hljs-string">&quot;从 Markdown 到一篇博客&quot;</span>
+<span class="hljs-attr">categories:</span> [<span class="hljs-string">&quot;随笔&quot;</span>]
+<span class="hljs-attr">slug:</span> <span class="hljs-string">&quot;hello&quot;</span>
+<span class="hljs-meta">---
+</span></code></pre>
+<p>我喜欢让文件名短一点，把完整的中文标题留在页面上。以后想把标题里的“一篇”改成“第一篇”，只要网站的链接规则使用这个固定的短名，旧书签就还能打开。</p>
+<p>还有一行值得专门写，叫 <code>description</code>。把正文开头照搬过去，读者在列表里看到的可能全是那三个短横线。单独写一句摘要，反而能提前说清楚，点进去能看到什么。</p>
+<h2 id="part-19">把小标题当成路标</h2>
+<p>写正文时，我会给每段补一个小标题。Markdown 里，在行首打两个井号，空一格，后面接标题文字，就能得到和上面一样的二级标题。</p>
+<p>只读一遍小标题，就能看出文章从哪儿开始，准备在哪儿结束。如果连续几节都叫“接下来”，多半还得回去理一理顺序。</p>
+<h2 id="part-28">发出去之前，看两遍</h2>
+<p>装好项目依赖后，可以在博客目录里用 <code>npx hexo server</code> 启动本地预览。第一遍打开首页，看看标题和摘要摆在一起有没有重复。第二遍点进正文，把浏览器窗口拉窄，试着用手机屏幕的宽度读一遍。</p>
+<p>尤其要看那几行代码。电脑上短短一行，到了手机上，可能得左右拖动才能读到结尾。能拆开的地方先拆开，省得读者一边看，一边猜右边还藏了几个字。</p>
+<p>写到这里，再回头看文件名，觉得 <code>hello</code> 刚好。你好，欢迎来读第一篇。</p>
+</div>
+<div class="tags"><a href="/tags/Markdown/"># Markdown</a><a href="/tags/Hexo/"># Hexo</a><a href="/tags/%E5%86%99%E4%BD%9C/"># 写作</a></div>
+<div class="neighbors"><a href="/posts/first-release/"><small>← 较新一篇</small>第一次发版，Git 标签该打在哪里？</a></div>
+<section class="comments"><h2 class="hand">留言</h2><p>欢迎到 GitHub Issues 一起讨论这篇文章。留言会公开显示，请勿填写个人隐私。</p>
+<a href="https://github.com/jjjk994/jjjk994.github.io/issues/new?title=%5B%E6%89%8B%E8%AE%B0%5D%20hello%20%C2%B7%20%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2&amp;body=%E5%85%B3%E4%BA%8E%E3%80%8A%E4%BB%8E%20Markdown%20%E5%88%B0%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2%E3%80%8B%20https%3A%2F%2Fjjjk994.github.io%2Fposts%2Fhello%2F%0A%0A" target="_blank" rel="noopener">写留言 ↗</a><a href="https://github.com/jjjk994/jjjk994.github.io/issues?q=is%3Aissue%20in%3Atitle%20%22%5B%E6%89%8B%E8%AE%B0%5D%20hello%22" target="_blank" rel="noopener">查看讨论 ↗</a></section>
+</article><aside class="outline"><strong>文章目录</strong><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#part-6"><span class="toc-text">藏在正文前面的几行字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-19"><span class="toc-text">把小标题当成路标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part-28"><span class="toc-text">发出去之前，看两遍</span></a></li></ol></aside></div>
+</main>
+<footer class="wrap"><span>© 2026 <a target="_blank" rel="noopener" href="https://github.com/jjjk994">jjjk994</a> · 希忘的手记</span><span><a href="/atom.xml">RSS 订阅</a><a href="#main">回到顶部 ↑</a></span></footer>
+<dialog id="finder" aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签…" aria-label="输入关键词" autofocus autocomplete="off"><button aria-label="关闭搜索">关闭</button></form><div id="results" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,6 @@
+<section class="inner archive"><div class="section-head"><h1 class="hand">文章归档</h1><span>共 <%= page.posts.length %> 篇</span></div>
+<div class="facets"><a href="/archives/" <%- !page.category && !page.tag ? 'aria-current="page"' : '' %>>全部</a><% site.categories.sort('name').each(c=>{ %><a href="<%= url_for(c.path) %>" <%- c.name===page.category?'aria-current="page"':'' %>><%= c.name %></a><% }) %></div>
+<% if(page.tag){ %><div class="meta"><span># <%= page.tag %></span> <a href="/archives/">清除筛选 ×</a></div><% } %>
+<% let year=''; page.posts.sort('-date').each(p=>{const y=date(p.date,'YYYY'); if(y!==year){ year=y; %><h2><%= year %></h2><% } %>
+<a class="timeline" href="<%= url_for(p.path) %>"><time datetime="<%= date_xml(p.date) %>"><%= date(p.date,'MM.DD') %></time><strong><%= p.title %></strong><span><%= p.categories.map(c=>c.name).join(' / ') %></span></a>
+<% }) %><h2 class="hand">标签</h2><div class="tags"><% site.tags.sort('name').each(t=>{ %><a href="<%= url_for(t.path) %>"># <%= t.name %></a><% }) %></div></section>
